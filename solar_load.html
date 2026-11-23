@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Load</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1b1f24; --muted:#5d6672; --line:#dde1e6;
+  --accent:#d9480f; --accent2:#1864ab; --ok:#2b8a3e; --warn:#e67700; --soft:#f1f3f5;
+  --c1:#d9480f; --c2:#1864ab; --c3:#868e96; --c4:#2b8a3e; --c5:#ae3ec9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417; --panel:#1b1e22; --ink:#e7e9ec; --muted:#9aa3ad; --line:#2e333a;
+    --accent:#ff8a4c; --accent2:#74b3f0; --ok:#69db7c; --warn:#ffc078; --soft:#23272c;
+    --c1:#ff8a4c; --c2:#74b3f0; --c3:#adb5bd; --c4:#69db7c; --c5:#e599f7;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417; --panel:#1b1e22; --ink:#e7e9ec; --muted:#9aa3ad; --line:#2e333a;
+  --accent:#ff8a4c; --accent2:#74b3f0; --ok:#69db7c; --warn:#ffc078; --soft:#23272c;
+  --c1:#ff8a4c; --c2:#74b3f0; --c3:#adb5bd; --c4:#69db7c; --c5:#e599f7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 0;max-width:1280px;margin:0 auto}
+h1{margin:0;font-size:22px}
+header p{margin:4px 0 12px;color:var(--muted)}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);max-width:1280px;margin:0 auto;padding:0 16px;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;color:var(--muted);cursor:pointer}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.tab{display:none}.tab.on{display:block}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 10px}
+.card h3{font-size:13px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.field{margin:10px 0}
+.field label{display:flex;justify-content:space-between;gap:8px;font-weight:500}
+.field label small{color:var(--muted);font-weight:400}
+.row{display:flex;gap:8px;align-items:center}
+.row input[type=range]{flex:1}
+input[type=number]{width:92px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);font:inherit}
+select{width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);font:inherit}
+input[type=range]{accent-color:var(--accent)}
+details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600}
+.hint{color:var(--muted);font-size:12px;margin:2px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--soft);border-radius:8px;padding:10px 12px}
+.kpi .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:12px}
+.kpi.main .v{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--accent2)}
+.bar.in{background:var(--accent)}
+canvas{width:100%;height:300px;display:block}
+.warn{background:color-mix(in srgb,var(--warn) 15%,transparent);border-left:4px solid var(--warn);padding:8px 10px;border-radius:6px;margin:8px 0}
+.okbox{background:color-mix(in srgb,var(--ok) 13%,transparent);border-left:4px solid var(--ok);padding:8px 10px;border-radius:6px;margin:8px 0}
+.eq{font-family:ui-monospace,Consolas,monospace;background:var(--soft);padding:8px 10px;border-radius:6px;overflow-x:auto;white-space:pre;margin:6px 0;font-size:13px}
+.sheet h2{font-size:17px;margin:4px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sheet ol li,.sheet ul li{margin:4px 0}
+.sheet p{max-width:950px}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:var(--soft);color:var(--muted);margin-left:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
+@media print{nav,.noprint{display:none}.tab{display:block!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Solar Load — güneş altında plaka sıcaklığı</h1>
+  <p>Güneş altındaki ince bir plakanın sürekli ve geçici rejim sıcaklığı. Üst yüzey güneş ışınımı alır, konveksiyon ve radyasyonla ısı atar; alt ve yan yüzeyler yalnız konveksiyonla ısı atar.</p>
+</header>
+<nav class="noprint">
+  <button class="on" data-tab="t-calc">Hesap</button>
+  <button data-tab="t-sheet">Hesaplar ve Varsayımlar</button>
+  <button data-tab="t-guide">Parametre Rehberi</button>
+</nav>
+<main>
+
+<!-- ================= HESAP ================= -->
+<section id="t-calc" class="tab on">
+<div class="grid">
+<div>
+  <div class="card">
+    <h2>Girdiler</h2>
+
+    <div class="field">
+      <label>Güneş yükü G <small>W/m²</small></label>
+      <div class="row"><input type="range" id="G_r" min="0" max="1400" step="10"><input type="number" id="G" value="1000" step="10" min="0"></div>
+      <p class="hint">Yüzeye düşen toplam ışınım (direkt + yaygın). Tasarım için sık kullanılan değer 1120 W/m².</p>
+    </div>
+
+    <div class="field">
+      <label>Konveksiyon katsayısı h <small>W/m²K</small></label>
+      <div class="row"><input type="range" id="h_r" min="1" max="60" step="0.5"><input type="number" id="h" value="10" step="0.5" min="0"></div>
+      <p class="hint">Durgun hava ≈ 5–10, hafif rüzgar ≈ 10–25, kuvvetli rüzgar 25+.</p>
+    </div>
+
+    <div class="field">
+      <label>Ortam sıcaklığı T∞ <small>°C</small></label>
+      <div class="row"><input type="range" id="Ta_r" min="-30" max="60" step="0.5"><input type="number" id="Ta" value="35" step="0.5"></div>
+    </div>
+
+    <h3>Renk / yüzey</h3>
+    <div class="field">
+      <label>Hazır yüzey</label>
+      <select id="colorPreset"></select>
+    </div>
+    <div class="field">
+      <label>Güneş absorptivitesi α <small>0–1</small></label>
+      <div class="row"><input type="range" id="alpha_r" min="0" max="1" step="0.01"><input type="number" id="alpha" value="0.95" step="0.01" min="0" max="1"></div>
+      <p class="hint">Güneş ışınımının emilen kısmı (görünür + yakın kızılötesi).</p>
+    </div>
+    <div class="field">
+      <label>Emisivite ε <small>0–1</small></label>
+      <div class="row"><input type="range" id="eps_r" min="0" max="1" step="0.01"><input type="number" id="eps" value="0.95" step="0.01" min="0" max="1"></div>
+      <p class="hint">Isıl kızılötesi yayma oranı (üst yüzeyin radyasyonla ısı atma kabiliyeti).</p>
+    </div>
+
+    <details>
+      <summary>Ek parametreler</summary>
+
+      <h3>Gökyüzü (radyasyon ortamı)</h3>
+      <div class="field">
+        <select id="skyMode">
+          <option value="amb">Gök sıcaklığı = ortam sıcaklığı (istenen basit model)</option>
+          <option value="swinbank">Açık gök — Swinbank: T_gök = 0.0552·T∞^1.5</option>
+          <option value="manual">Elle gir</option>
+        </select>
+      </div>
+      <div class="field" id="skyManualBox">
+        <label>T_gök <small>°C</small></label>
+        <input type="number" id="Tsky" value="20" step="0.5">
+      </div>
+
+      <h3>Konveksiyon ayrımı</h3>
+      <div class="field">
+        <label style="justify-content:flex-start;gap:6px"><input type="checkbox" id="sepH"> Yüzeylere ayrı h kullan</label>
+      </div>
+      <div id="sepHBox">
+        <div class="field"><label>h üst <small>W/m²K</small></label><input type="number" id="ht" value="10" step="0.5" min="0"></div>
+        <div class="field"><label>h alt <small>W/m²K</small></label><input type="number" id="hb" value="5" step="0.5" min="0"></div>
+        <div class="field"><label>h yan <small>W/m²K</small></label><input type="number" id="hs" value="8" step="0.5" min="0"></div>
+        <p class="hint">Sıcak plakada alttaki yüzey (sıcak yüz aşağı) doğal konveksiyonda üstün yaklaşık yarısı kadar ısı atar.</p>
+      </div>
+
+      <h3>Malzeme</h3>
+      <div class="field"><select id="matPreset"></select></div>
+      <div class="field"><label>Isıl iletkenlik k <small>W/mK</small></label><input type="number" id="k" step="any" min="0.001"></div>
+      <div class="field"><label>Yoğunluk ρ <small>kg/m³</small></label><input type="number" id="rho" step="any" min="1"></div>
+      <div class="field"><label>Özgül ısı c<sub>p</sub> <small>J/kgK</small></label><input type="number" id="cp" step="any" min="1"></div>
+      <p class="hint">k sürekli rejimde yalnızca üst–alt yüzey farkını etkiler; ρ ve c<sub>p</sub> yalnız ısınma süresini etkiler.</p>
+
+      <h3>Geometri</h3>
+      <div class="field"><label>En a <small>m</small></label><input type="number" id="a" value="1" step="0.05" min="0.01"></div>
+      <div class="field"><label>Boy b <small>m</small></label><input type="number" id="b" value="1" step="0.05" min="0.01"></div>
+      <div class="field"><label>Kalınlık t <small>mm</small></label><input type="number" id="t" value="5" step="0.5" min="0.1"></div>
+    </details>
+  </div>
+  <div class="btns noprint">
+    <button class="btn" id="resetBtn">Varsayılanlara dön</button>
+    <button class="btn" id="csvBtn">Sonuçları CSV indir</button>
+    <button class="btn" onclick="window.print()">Yazdır / PDF</button>
+  </div>
+</div>
+
+<div>
+  <div id="errBox"></div>
+  <div class="card">
+    <h2>Sonuç — sürekli rejim</h2>
+    <div class="kpis">
+      <div class="kpi main"><div class="v" id="k_T1">–</div><div class="l">Üst yüzey sıcaklığı</div></div>
+      <div class="kpi"><div class="v" id="k_T2">–</div><div class="l">Alt yüzey sıcaklığı</div></div>
+      <div class="kpi"><div class="v" id="k_dT">–</div><div class="l">Ortamdan fark (üst)</div></div>
+      <div class="kpi"><div class="v" id="k_t95">–</div><div class="l">Son değerin %95'ine ısınma süresi</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Isı dengesi</h2>
+    <table id="balTable"></table>
+    <div id="balNote"></div>
+  </div>
+
+  <div class="card">
+    <h2>Isınma eğrisi (geçici rejim)</h2>
+    <canvas id="chTrans"></canvas>
+    <p class="hint">Plaka başlangıçta ortam sıcaklığında; güneş t = 0'da başlıyor ve sabit kalıyor.</p>
+  </div>
+
+  <div class="card">
+    <h2>Duyarlılık: güneş yüküne göre üst yüzey sıcaklığı</h2>
+    <canvas id="chSens"></canvas>
+    <p class="hint">Aynı h, T∞ ve malzemeyle; seçili yüzeye ek olarak beyaz boya ve siyah boya karşılaştırma için çizilmiştir.</p>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- ================= SHEET ================= -->
+<section id="t-sheet" class="tab sheet"><div id="sheetBody"></div></section>
+
+<!-- ================= REHBER ================= -->
+<section id="t-guide" class="tab sheet"><div id="guideBody"></div></section>
+
+</main>
+
+<script>
+"use strict";
+const SIG = 5.670374419e-8; // Stefan-Boltzmann [W/m2K4]
+const K0 = 273.15;
+
+// Tipik degerler (kaynak: ders kitabi tablolari - Incropera App. A.12, Duffie&Beckman, uretici verileri). Gercek yuzey icin olcum/uretici verisi tercih edilmeli.
+const COLORS = [
+  ["Siyah mat boya", 0.95, 0.95],
+  ["Koyu gri boya", 0.80, 0.90],
+  ["Koyu yeşil boya", 0.80, 0.90],
+  ["Lacivert / koyu mavi boya", 0.85, 0.90],
+  ["Kırmızı boya", 0.65, 0.90],
+  ["Orta gri boya", 0.65, 0.90],
+  ["Açık gri boya", 0.50, 0.90],
+  ["Krem / bej boya", 0.40, 0.90],
+  ["Beyaz boya", 0.25, 0.90],
+  ["Beyaz cool-roof kaplama", 0.12, 0.90],
+  ["Ham CFRP (karbon kompozit)", 0.90, 0.85],
+  ["Parlak alüminyum (polisajlı)", 0.15, 0.05],
+  ["Ham (oksitli) alüminyum", 0.20, 0.10],
+  ["Doğal anodize alüminyum", 0.35, 0.80],
+  ["Siyah anodize alüminyum", 0.88, 0.85],
+  ["Galvaniz sac (yeni)", 0.65, 0.13],
+  ["Paslanmaz çelik", 0.50, 0.20],
+  ["Özel (elle gir)", null, null]
+];
+const MATS = [
+  ["Alüminyum alaşım (6061)", 167, 2700, 896],
+  ["Yapı çeliği", 50, 7850, 490],
+  ["Paslanmaz çelik (304)", 16, 8000, 500],
+  ["CFRP (kalınlık yönü)", 0.8, 1600, 900],
+  ["GFRP (cam elyaf, kalınlık yönü)", 0.35, 1900, 1000],
+  ["ABS / genel plastik", 0.17, 1050, 1400],
+  ["Polikarbonat", 0.20, 1200, 1250],
+  ["Cam", 1.0, 2500, 840],
+  ["Ahşap / kontrplak", 0.13, 600, 1700],
+  ["Özel (elle gir)", null, null, null]
+];
+const DEF = {G:1000,h:10,Ta:35,alpha:0.95,eps:0.95,colorPreset:0,matPreset:0,skyMode:"amb",Tsky:20,sepH:false,ht:10,hb:5,hs:8,a:1,b:1,t:5};
+
+const $ = id => document.getElementById(id);
+const fmt = (x,d=1) => (x===null||!isFinite(x)) ? "–" : x.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtg = (x,s=4) => (!isFinite(x)) ? "–" : (Math.abs(x)>=1e4||(Math.abs(x)<1e-3&&x!==0)) ? x.toExponential(3).replace(".",",") : fmt(x, Math.max(0, s-1-Math.floor(Math.log10(Math.abs(x)||1))));
+const C = T => T - K0;
+
+// ---------- UI kurulum ----------
+COLORS.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c[1]===null?c[0]:`${c[0]}  (α ${c[1]}, ε ${c[2]})`;$("colorPreset").appendChild(o);});
+MATS.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m[0];$("matPreset").appendChild(o);});
+
+const pairs = ["G","h","Ta","alpha","eps"];
+pairs.forEach(id=>{
+  const r=$(id+"_r"), n=$(id);
+  r.addEventListener("input",()=>{n.value=r.value; if(id==="alpha"||id==="eps") $("colorPreset").value=COLORS.length-1; update();});
+  n.addEventListener("input",()=>{r.value=n.value; if(id==="alpha"||id==="eps") $("colorPreset").value=COLORS.length-1; update();});
+});
+$("colorPreset").addEventListener("change",()=>{const c=COLORS[+$("colorPreset").value]; if(c[1]!==null){$("alpha").value=$("alpha_r").value=c[1];$("eps").value=$("eps_r").value=c[2];} update();});
+$("matPreset").addEventListener("change",()=>{const m=MATS[+$("matPreset").value]; if(m[1]!==null){$("k").value=m[1];$("rho").value=m[2];$("cp").value=m[3];} update();});
+["k","rho","cp"].forEach(id=>$(id).addEventListener("input",()=>{$("matPreset").value=MATS.length-1;update();}));
+["skyMode","Tsky","sepH","ht","hb","hs","a","b","t"].forEach(id=>$(id).addEventListener("input",update));
+$("resetBtn").addEventListener("click",()=>{applyDefaults();update();});
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id===b.dataset.tab));
+  if(b.dataset.tab==="t-calc") drawCharts();
+}));
+
+function applyDefaults(){
+  for(const k of ["G","h","Ta","alpha","eps"]){$(k).value=DEF[k];$(k+"_r").value=DEF[k];}
+  $("colorPreset").value=DEF.colorPreset; $("matPreset").value=DEF.matPreset;
+  const m=MATS[DEF.matPreset]; $("k").value=m[1];$("rho").value=m[2];$("cp").value=m[3];
+  $("skyMode").value=DEF.skyMode; $("Tsky").value=DEF.Tsky; $("sepH").checked=DEF.sepH;
+  for(const k of ["ht","hb","hs","a","b","t"]) $(k).value=DEF[k];
+}
+
+function readParams(){
+  const num = id => parseFloat($(id).value);
+  const p = {
+    G:num("G"), h:num("h"), TaC:num("Ta"), alpha:num("alpha"), eps:num("eps"),
+    skyMode:$("skyMode").value, TskyIn:num("Tsky"), sepH:$("sepH").checked,
+    k:num("k"), rho:num("rho"), cp:num("cp"),
+    a:num("a"), b:num("b"), t:num("t")/1000,
+    color:COLORS[+$("colorPreset").value][0], mat:MATS[+$("matPreset").value][0]
+  };
+  p.ht = p.sepH? num("ht") : p.h;
+  p.hb = p.sepH? num("hb") : p.h;
+  p.hs = p.sepH? num("hs") : p.h;
+  p.Ta = p.TaC + K0;
+  p.Tsky = p.skyMode==="amb" ? p.Ta : p.skyMode==="swinbank" ? 0.0552*Math.pow(p.Ta,1.5) : p.TskyIn + K0;
+  return p;
+}
+
+function validate(p){
+  const e=[];
+  for(const [k,n] of [["G","Güneş yükü"],["h","h"],["TaC","Ortam sıcaklığı"],["alpha","α"],["eps","ε"],["k","k"],["rho","ρ"],["cp","cp"],["a","a"],["b","b"],["t","t"],["ht","h üst"],["hb","h alt"],["hs","h yan"],["Tsky","T_gök"]])
+    if(!isFinite(p[k]) && !(p.sepH && k==="h") && !(!p.sepH && ["ht","hb","hs"].includes(k))) e.push(`${n} sayı değil.`);
+  if(e.length) return e;
+  if(p.G<0) e.push("Güneş yükü negatif olamaz.");
+  if(p.alpha<0||p.alpha>1) e.push("α 0 ile 1 arasında olmalı.");
+  if(p.eps<0||p.eps>1) e.push("ε 0 ile 1 arasında olmalı.");
+  if(p.ht<0||p.hb<0||p.hs<0) e.push("h negatif olamaz.");
+  if(p.k<=0) e.push("k sıfırdan büyük olmalı.");
+  if(p.rho<=0||p.cp<=0) e.push("ρ ve cp sıfırdan büyük olmalı.");
+  if(p.a<=0||p.b<=0||p.t<=0) e.push("Boyutlar sıfırdan büyük olmalı.");
+  if(p.Ta<=0||p.Tsky<=0) e.push("Sıcaklık mutlak sıfırın altında.");
+  if(p.ht+p.hb+p.hs===0 && p.eps===0) e.push("Hiç ısı kaybı yolu yok (h=0 ve ε=0): plaka sınırsız ısınır, çözüm yok.");
+  return e;
+}
+
+// ---------- Surekli rejim (2 dugum) ----------
+function geom(p){
+  const A=p.a*p.b, As=2*(p.a+p.b)*p.t;
+  return {A, As, K:p.k*A/p.t, H1:p.ht*A + p.hs*As/2, H2:p.hb*A + p.hs*As/2, V:A*p.t};
+}
+function steady(p){
+  const g=geom(p);
+  const T2of = T1 => (g.K*T1 + g.H2*p.Ta)/(g.K+g.H2);
+  const Qabs = p.alpha*p.G*g.A;
+  const f = T1 => Qabs - p.ht*g.A*(T1-p.Ta) - p.eps*SIG*g.A*(T1**4 - p.Tsky**4) - p.hs*g.As/2*(T1-p.Ta) - g.K*(T1-T2of(T1));
+  let lo=Math.max(1, Math.min(p.Ta,p.Tsky)-200), hi=Math.max(p.Ta,p.Tsky)+5000, it=0;
+  while(hi-lo>1e-9 && it<300){const m=(lo+hi)/2; if(f(m)>0) lo=m; else hi=m; it++;}
+  const T1=(lo+hi)/2, T2=T2of(T1);
+  const r={T1,T2,it,
+    Qabs, Qct:p.ht*g.A*(T1-p.Ta), Qrt:p.eps*SIG*g.A*(T1**4-p.Tsky**4),
+    Qs1:p.hs*g.As/2*(T1-p.Ta), Qs2:p.hs*g.As/2*(T2-p.Ta), Qcb:p.hb*g.A*(T2-p.Ta), Qk:g.K*(T1-T2), g};
+  r.loss = r.Qct+r.Qrt+r.Qs1+r.Qs2+r.Qcb;
+  r.res1 = r.Qabs - r.Qct - r.Qrt - r.Qs1 - r.Qk;
+  r.res2 = r.Qk - r.Qcb - r.Qs2;
+  r.hr = p.eps*SIG*(T1*T1+p.Tsky*p.Tsky)*(T1+p.Tsky);
+  r.Bi = Math.max(p.ht,p.hb,p.hs, p.ht + r.hr)*p.t/p.k;
+  return r;
+}
+
+// ---------- Gecici rejim (2 dugum, geri Euler, radyasyon her adimda lineerlestirilir) ----------
+function transient(p, ss){
+  const g=geom(p);
+  const Cn = p.rho*p.cp*g.V/2;           // dugum basina isi kapasitesi [J/K]
+  const Heff = p.ht*g.A + p.hb*g.A + p.hs*g.As + 4*p.eps*SIG*g.A*Math.pow((ss.T1+p.Ta)/2,3);
+  const tau = 2*Cn/Heff;                 // yigik zaman sabiti tahmini [s]
+  const tEnd = Math.max(60, 6*tau), N=3000, dt=tEnd/N;
+  const Qa = p.alpha*p.G*g.A;
+  let T1=p.Ta, T2=p.Ta; const ts=[0], y1=[C(T1)], y2=[C(T2)];
+  let t63=null, t95=null; const dTss=ss.T1-p.Ta;
+  for(let i=1;i<=N;i++){
+    const R0=p.eps*SIG*g.A*(T1**4-p.Tsky**4), R1=4*p.eps*SIG*g.A*T1**3;
+    const a11=Cn/dt+g.H1+R1+g.K, a12=-g.K, b1=Cn/dt*T1+Qa+g.H1*p.Ta-R0+R1*T1;
+    const a21=-g.K, a22=Cn/dt+g.K+g.H2, b2=Cn/dt*T2+g.H2*p.Ta;
+    const det=a11*a22-a12*a21;
+    const n1=(b1*a22-a12*b2)/det, n2=(a11*b2-a21*b1)/det;
+    T1=n1;T2=n2; const t=i*dt;
+    if(Math.abs(dTss)>1e-9){
+      const fr=(T1-p.Ta)/dTss;
+      if(t63===null&&fr>=0.632) t63=t;
+      if(t95===null&&fr>=0.95) t95=t;
+    }
+    if(i%10===0){ts.push(t/60);y1.push(C(T1));y2.push(C(T2));}
+  }
+  return {ts,y1,y2,t63,t95,tau,Cn,Heff,tEnd,dt,N};
+}
+
+// ---------- Grafik ----------
+function nice(min,max,n=6){
+  if(max-min<1e-9){max+=1;min-=1;}
+  const raw=(max-min)/n, p=Math.pow(10,Math.floor(Math.log10(raw))), m=raw/p;
+  const st=(m<1.5?1:m<3?2:m<7?5:10)*p;
+  return {lo:Math.floor(min/st)*st, hi:Math.ceil(max/st)*st, st};
+}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function chart(cv, series, xl, yl, marker){
+  const dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr;
+  const c=cv.getContext("2d"); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+  const L=58,R=14,T=14,B=44, pw=W-L-R, ph=H-T-B;
+  let xs=[],ys=[]; series.forEach(s=>{xs=xs.concat(s.x);ys=ys.concat(s.y);});
+  const X=nice(Math.min(...xs),Math.max(...xs)), Y=nice(Math.min(...ys),Math.max(...ys),5);
+  const sx=x=>L+(x-X.lo)/(X.hi-X.lo)*pw, sy=y=>T+ph-(y-Y.lo)/(Y.hi-Y.lo)*ph;
+  c.font="12px system-ui"; c.fillStyle=css("--muted"); c.strokeStyle=css("--line"); c.lineWidth=1;
+  for(let y=Y.lo;y<=Y.hi+1e-9;y+=Y.st){c.beginPath();c.moveTo(L,sy(y));c.lineTo(L+pw,sy(y));c.stroke();c.textAlign="right";c.fillText(fmtg(+y.toFixed(6),3),L-6,sy(y)+4);}
+  for(let x=X.lo;x<=X.hi+1e-9;x+=X.st){c.textAlign="center";c.fillText(fmtg(+x.toFixed(6),3),sx(x),T+ph+16);}
+  c.textAlign="center"; c.fillText(xl,L+pw/2,H-6);
+  c.save();c.translate(14,T+ph/2);c.rotate(-Math.PI/2);c.fillText(yl,0,0);c.restore();
+  series.forEach(s=>{
+    c.strokeStyle=s.color; c.lineWidth=s.w||2; c.setLineDash(s.dash||[]); c.beginPath();
+    s.x.forEach((x,i)=>{const X_=sx(x),Y_=sy(s.y[i]); i?c.lineTo(X_,Y_):c.moveTo(X_,Y_);}); c.stroke(); c.setLineDash([]);
+  });
+  if(marker){c.fillStyle=css("--c1");c.beginPath();c.arc(sx(marker[0]),sy(marker[1]),5,0,7);c.fill();}
+  // legend
+  let lx=L+10, ly=T+6; c.textAlign="left";
+  series.forEach(s=>{c.strokeStyle=s.color;c.lineWidth=2;c.setLineDash(s.dash||[]);c.beginPath();c.moveTo(lx,ly+6);c.lineTo(lx+22,ly+6);c.stroke();c.setLineDash([]);
+    c.fillStyle=css("--ink");c.fillText(s.label,lx+28,ly+10); ly+=17;});
+}
+
+let last=null;
+function drawCharts(){
+  if(!last||!$("t-calc").classList.contains("on")) return;
+  const {p,ss,tr}=last;
+  chart($("chTrans"),[
+    {x:tr.ts,y:tr.y1,color:css("--c1"),label:"Üst yüzey"},
+    {x:tr.ts,y:tr.y2,color:css("--c2"),label:"Alt yüzey",dash:[6,4]},
+    {x:[0,tr.ts[tr.ts.length-1]],y:[p.TaC,p.TaC],color:css("--c3"),label:"Ortam",w:1,dash:[2,3]}
+  ],"Zaman [dk]","Sıcaklık [°C]");
+  const Gs=[]; for(let G=0;G<=1400;G+=25) Gs.push(G);
+  const run=(al,ep)=>Gs.map(G=>C(steady({...p,G,alpha:al,eps:ep}).T1));
+  chart($("chSens"),[
+    {x:Gs,y:run(p.alpha,p.eps),color:css("--c1"),label:`Seçili (α ${p.alpha}, ε ${p.eps})`},
+    {x:Gs,y:run(0.95,0.95),color:css("--c3"),label:"Siyah boya (α 0,95, ε 0,95)",dash:[6,4]},
+    {x:Gs,y:run(0.25,0.90),color:css("--c2"),label:"Beyaz boya (α 0,25, ε 0,90)",dash:[6,4]}
+  ],"Güneş yükü G [W/m²]","Üst yüzey [°C]",[p.G,C(ss.T1)]);
+}
+
+function balanceTable(r){
+  const rows=[
+    ["Emilen güneş (giren)", r.Qabs, true],
+    ["Üst yüzey konveksiyon", r.Qct],
+    ["Üst yüzey radyasyon", r.Qrt],
+    ["Alt yüzey konveksiyon", r.Qcb],
+    ["Yan yüzeyler konveksiyon", r.Qs1+r.Qs2]
+  ];
+  const mx=Math.max(...rows.map(x=>Math.abs(x[1])),1e-9);
+  let h=`<tr><th>Terim</th><th class="n">W</th><th class="n">Girenin %'si</th><th style="width:35%"></th></tr>`;
+  rows.forEach(([n,v,inn])=>{h+=`<tr><td>${n}</td><td class="n">${fmt(v,1)}</td><td class="n">${r.Qabs>0?fmt(100*v/r.Qabs,1):"–"}</td><td><div class="bar ${inn?"in":""}" style="width:${Math.abs(v)/mx*100}%"></div></td></tr>`;});
+  h+=`<tr><th>Toplam çıkan</th><th class="n">${fmt(r.loss,1)}</th><th class="n">${r.Qabs>0?fmt(100*r.loss/r.Qabs,1):"–"}</th><th></th></tr>`;
+  return h;
+}
+
+// ---------- Ana guncelleme ----------
+function update(){
+  $("skyManualBox").style.display=$("skyMode").value==="manual"?"":"none";
+  $("sepHBox").style.display=$("sepH").checked?"":"none";
+  $("h").disabled=$("h_r").disabled=$("sepH").checked;
+  const p=readParams(), errs=validate(p);
+  if(errs.length){$("errBox").innerHTML=`<div class="warn"><b>Girdi hatası:</b> ${errs.join(" ")}<br>Son geçerli sonuç gösteriliyor.</div>`;return;}
+  $("errBox").innerHTML="";
+  const ss=steady(p), tr=transient(p,ss);
+  last={p,ss,tr};
+  $("k_T1").textContent=fmt(C(ss.T1),1)+" °C";
+  $("k_T2").textContent=fmt(C(ss.T2),1)+" °C";
+  $("k_dT").textContent=(ss.T1>=p.Ta?"+":"")+fmt(ss.T1-p.Ta,1)+" K";
+  $("k_t95").textContent=tr.t95===null?"–":fmt(tr.t95/60,1)+" dk";
+  $("balTable").innerHTML=balanceTable(ss);
+  let note="";
+  if(ss.Bi>0.1) note+=`<div class="warn">Biot sayısı ${fmt(ss.Bi,3)} &gt; 0,1: kalınlık boyunca sıcaklık farkı belirgin. 2 düğümlü model yaklaşıktır; daha hassas sonuç için kalınlık yönünde daha çok düğüm gerekir.</div>`;
+  if(ss.T1<p.Ta) note+=`<div class="okbox">Plaka ortamdan soğuk: gök ortamdan soğuk olduğu için üst yüzey, aldığı güneşten fazlasını radyasyonla atıyor.</div>`;
+  $("balNote").innerHTML=note;
+  renderSheet(p,ss,tr);
+  drawCharts();
+}
+
+// ---------- CSV ----------
+$("csvBtn").addEventListener("click",()=>{
+  if(!last) return; const {p,ss,tr}=last;
+  const L=[["Parametre","Deger","Birim"],
+    ["G",p.G,"W/m2"],["alpha",p.alpha,"-"],["eps",p.eps,"-"],["T_ortam",p.TaC,"C"],["T_gok",C(p.Tsky).toFixed(2),"C"],
+    ["h_ust",p.ht,"W/m2K"],["h_alt",p.hb,"W/m2K"],["h_yan",p.hs,"W/m2K"],["k",p.k,"W/mK"],["rho",p.rho,"kg/m3"],["cp",p.cp,"J/kgK"],
+    ["a",p.a,"m"],["b",p.b,"m"],["t",p.t*1000,"mm"],
+    ["T_ust",C(ss.T1).toFixed(3),"C"],["T_alt",C(ss.T2).toFixed(3),"C"],
+    ["Q_emilen",ss.Qabs.toFixed(3),"W"],["Q_konv_ust",ss.Qct.toFixed(3),"W"],["Q_rad_ust",ss.Qrt.toFixed(3),"W"],
+    ["Q_konv_alt",ss.Qcb.toFixed(3),"W"],["Q_konv_yan",(ss.Qs1+ss.Qs2).toFixed(3),"W"],
+    ["t63",tr.t63===null?"":(tr.t63/60).toFixed(2),"dk"],["t95",tr.t95===null?"":(tr.t95/60).toFixed(2),"dk"],
+    [],["zaman_dk","T_ust_C","T_alt_C"]];
+  tr.ts.forEach((t,i)=>L.push([t.toFixed(3),tr.y1[i].toFixed(3),tr.y2[i].toFixed(3)]));
+  const blob=new Blob([L.map(r=>r.join(";")).join("\n")],{type:"text/csv"});
+  const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download="solar_load_sonuc.csv"; a.click(); URL.revokeObjectURL(u);
+});
+
+// ---------- HESAPLAR VE VARSAYIMLAR ----------
+function renderSheet(p,r,tr){
+  const g=r.g, f=fmt, T1=r.T1, T2=r.T2;
+  const skyTxt = p.skyMode==="amb" ? "ortam sıcaklığına eşit alındı (T_gök = T∞)" : p.skyMode==="swinbank" ? "açık gök için Swinbank bağıntısıyla hesaplandı" : "kullanıcı tarafından girildi";
+  const Hall=p.ht*g.A+p.hb*g.A+p.hs*g.As;
+  const Tnorad = p.Ta + r.Qabs/Hall; // radyasyonsuz, k->inf el hesabi
+  const H1=g.H1, H2=g.H2;
+  $("sheetBody").innerHTML = `
+<div class="card">
+<h2>1. Problem tanımı</h2>
+<p>Boyutları <b>${f(p.a,2)} m × ${f(p.b,2)} m</b>, kalınlığı <b>${f(p.t*1000,1)} mm</b> olan opak bir plaka güneş altında duruyor.
+Plakanın <b>üst yüzeyi</b> güneş ışınımı alıyor; bu yüzey ısıyı hem <b>konveksiyonla</b> (çevredeki havaya) hem <b>radyasyonla</b> (gökyüzüne/çevreye) atıyor.
+<b>Alt yüzey</b> ve <b>dört yan yüzey</b> gölgede, ısıyı yalnızca <b>konveksiyonla</b> atıyor; bu yüzeylerde radyasyon ihmal ediliyor.</p>
+<p>Amaç: (a) ısıl denge kurulduğunda (sürekli rejim) üst ve alt yüzey sıcaklıkları, (b) bu dengeye ne kadar sürede ulaşıldığı (geçici rejim).</p>
+<p>Bu sayfadaki bütün sayılar <b>Hesap</b> sekmesindeki güncel girdilerle anlık olarak hesaplanır.</p>
+</div>
+
+<div class="card">
+<h2>2. Varsayımlar</h2>
+<ol>
+<li><b>Sürekli rejim (ana sonuç):</b> Güneş, ortam ve rüzgar zamanla değişmez; plakaya giren ve çıkan ısı eşittir. Gerçek bir günde güneş saatle değiştiği için bulunan değer, o anki koşullar uzun süre sabit kalsaydı ulaşılacak sıcaklıktır (üst sınır niteliğinde).</li>
+<li><b>Güneş yükü G</b>, üst yüzey düzlemine düşen toplam (direkt + yaygın) ışınımdır [W/m²]. Güneş yüzeye eğik geliyorsa kullanıcı G'yi buna göre girmelidir (G = G<sub>dik</sub>·cos θ, θ: güneş ışını ile yüzey normali arasındaki açı).</li>
+<li><b>Güneş yalnız üst yüzeye</b> düşer. Yan ve alt yüzeyler tamamen gölgededir. Yerden yansıyan güneş (albedo) alt yüzeye ulaşmaz.</li>
+<li><b>Opak plaka:</b> Güneş ışınımı plakayı geçmez; emilen kısım (α·G) tamamen üst yüzeyde ısıya dönüşür, kalan kısım (1−α)·G yansır.</li>
+<li><b>α ve ε farklı büyüklüklerdir:</b> α güneş spektrumundaki (≈0,3–2,5 µm) emme oranı, ε yüzey sıcaklığındaki uzun dalga kızılötesi (≈5–50 µm) yayma oranıdır. Boyalarda ε rengi pek değiştirmez (≈0,9), rengi asıl belirleyen α'dır. Metal yüzeylerde ε küçüktür.</li>
+<li><b>Üst yüzey radyasyonu:</b> Plaka, kendisini tamamen çevreleyen geniş bir ortamla (gökyüzü) ışınım alışverişi yapar; görüş faktörü 1, ortam siyah cisim gibi davranır, T_gök sıcaklığındadır. Bu durumda net ışınım kaybı q = ε·σ·(T⁴ − T_gök⁴). Bu hesapta T_gök ${skyTxt}: <b>T_gök = ${f(C(p.Tsky),1)} °C</b>.</li>
+<li><b>Alt ve yan yüzeylerde radyasyon ihmal</b> edilir (istenen model). Bu, ısı kaybını eksik sayar ve sıcaklığı bir miktar <i>yüksek</i> tahmin ettirir (güvenli taraf). İstisna: plakanın altında güneşte ısınmış sıcak bir zemin varsa, zeminden gelen kızılötesi plakayı ısıtır; bu etki de dahil değildir.</li>
+<li><b>Konveksiyon:</b> Newton soğuma yasası, q = h·(T − T∞). h sabittir (sıcaklık ve konumla değişmez), kullanıcı girer. Bütün yüzeyler aynı T∞ sıcaklığındaki havaya ısı verir. ${p.sepH?`Bu hesapta yüzeylere ayrı h verildi: h<sub>üst</sub> = ${f(p.ht,1)}, h<sub>alt</sub> = ${f(p.hb,1)}, h<sub>yan</sub> = ${f(p.hs,1)} W/m²K.`:`Bu hesapta tüm yüzeylerde aynı h = ${f(p.h,1)} W/m²K kullanıldı.`}</li>
+<li><b>Malzeme özellikleri sabit:</b> k, ρ, c<sub>p</sub>, α, ε sıcaklıktan bağımsız; malzeme homojen. Malzeme: <b>${p.mat}</b> (k = ${fmtg(p.k)} W/mK, ρ = ${fmtg(p.rho)} kg/m³, c<sub>p</sub> = ${fmtg(p.cp)} J/kgK).</li>
+<li><b>İletim yalnız kalınlık yönünde:</b> Plaka çok ince (t/a = ${fmtg(p.t/p.a,2)}); yüzey boyunca sıcaklık her yerde aynı kabul edilir. Kenarlardaki küçük farklılıklar ihmal edilir (yan alan, toplam yüzeyin %${f(100*g.As/(2*g.A+g.As),2)}'si).</li>
+<li><b>İki düğümlü model:</b> Plaka iki sıcaklık noktasıyla temsil edilir: T₁ (üst yüzey) ve T₂ (alt yüzey). Aralarında iletim direnci t/(k·A) vardır. Yan yüzeylerin alanı yarı yarıya iki düğüme paylaştırılır.</li>
+<li><b>Başka ısı yolu yok:</b> İç ısı üretimi, mesnet/bağlantı üzerinden iletim, yağmur/çiy/buharlaşma yoktur. Plaka havada asılıymış gibi düşünülür.</li>
+<li><b>Hava ışınıma karışmaz:</b> Plaka ile gök arasındaki havanın ışınımı soğurması ayrıca hesaplanmaz (etkisi T_gök içinde düşünülür).</li>
+<li><b>Geçici rejim:</b> Başlangıçta plakanın her yeri T∞ sıcaklığındadır; güneş t = 0 anında aniden başlar ve sabit kalır.</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>3. Geometri</h2>
+<table>
+<tr><th>Büyüklük</th><th>Formül</th><th class="n">Değer</th></tr>
+<tr><td>Üst yüzey alanı A</td><td>a · b</td><td class="n">${fmtg(g.A)} m²</td></tr>
+<tr><td>Alt yüzey alanı</td><td>a · b</td><td class="n">${fmtg(g.A)} m²</td></tr>
+<tr><td>Yan yüzeylerin toplam alanı A<sub>yan</sub></td><td>2·(a + b)·t</td><td class="n">${fmtg(g.As)} m²</td></tr>
+<tr><td>Hacim V</td><td>a · b · t</td><td class="n">${fmtg(g.V)} m³</td></tr>
+<tr><td>Kütle m</td><td>ρ · V</td><td class="n">${fmtg(p.rho*g.V)} kg</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>4. Enerji dengesi — denklemler ve güncel sayılar</h2>
+<p>σ = 5,670374419×10⁻⁸ W/m²K⁴ (Stefan–Boltzmann sabiti). Radyasyon hesabında sıcaklıklar <b>Kelvin</b> olmalıdır (T[K] = T[°C] + 273,15).
+T∞ = ${f(p.TaC,2)} °C = ${f(p.Ta,2)} K, T_gök = ${f(p.Tsky,2)} K.</p>
+
+<h3>4.1 Giren ısı (emilen güneş)</h3>
+<div class="eq">Q_emilen = α · G · A
+         = ${p.alpha} × ${f(p.G,0)} × ${fmtg(g.A)}
+         = ${f(r.Qabs,2)} W</div>
+
+<h3>4.2 Üst yüzey düğümü (T₁)</h3>
+<p>Üst yüzeye giren güneş ısısı; üst konveksiyon, üst radyasyon, yan yüzeylerin üst yarısından konveksiyon ve plakanın içinden alt yüzeye iletimle dağılır:</p>
+<div class="eq">α·G·A = h_üst·A·(T₁−T∞) + ε·σ·A·(T₁⁴ − T_gök⁴) + h_yan·(A_yan/2)·(T₁−T∞) + (k·A/t)·(T₁−T₂)</div>
+
+<h3>4.3 Alt yüzey düğümü (T₂)</h3>
+<p>İletimle gelen ısı alt konveksiyon ve yan yüzeylerin alt yarısından konveksiyonla atılır:</p>
+<div class="eq">(k·A/t)·(T₁−T₂) = h_alt·A·(T₂−T∞) + h_yan·(A_yan/2)·(T₂−T∞)</div>
+
+<h3>4.4 Kısaltmalar</h3>
+<div class="eq">K  = k·A/t                       = ${fmtg(p.k)} × ${fmtg(g.A)} / ${fmtg(p.t)}   = ${fmtg(g.K)} W/K   (iletim iletkenliği)
+H₁ = h_üst·A + h_yan·A_yan/2       = ${fmtg(H1)} W/K   (üst düğüm konveksiyon iletkenliği)
+H₂ = h_alt·A + h_yan·A_yan/2       = ${fmtg(H2)} W/K   (alt düğüm konveksiyon iletkenliği)</div>
+
+<h3>4.5 Alt yüzey sıcaklığının yok edilmesi</h3>
+<p>4.3'ten T₂, T₁ cinsinden doğrudan çözülür:</p>
+<div class="eq">T₂ = (K·T₁ + H₂·T∞) / (K + H₂)</div>
+<p>Bu, 4.2'de yerine konunca tek bilinmeyenli (T₁) doğrusal olmayan bir denklem kalır (T⁴ terimi yüzünden):</p>
+<div class="eq">f(T₁) = α·G·A − H₁·(T₁−T∞) − ε·σ·A·(T₁⁴−T_gök⁴) − K·(T₁−T₂(T₁)) = 0</div>
+</div>
+
+<div class="card">
+<h2>5. Çözüm yöntemi</h2>
+<p>f(T₁), T₁ arttıkça kesin olarak azalır (her kayıp terimi T₁ ile artar), bu yüzden tek bir kökü vardır. Kök <b>ikiye bölme (bisection)</b> yöntemiyle bulunur:
+aralık [${f(Math.max(1,Math.min(p.Ta,p.Tsky)-200),0)} K, ${f(Math.max(p.Ta,p.Tsky)+5000,0)} K], durdurma ölçütü aralık genişliği &lt; 10⁻⁹ K. Bu hesapta <b>${r.it}</b> adımda yakınsadı.
+Sonra T₂ 4.5'teki formülle hesaplanır.</p>
+</div>
+
+<div class="card">
+<h2>6. Sonuçlar ve ısı dengesi doğrulaması</h2>
+<table>
+<tr><th>Büyüklük</th><th>Formül</th><th class="n">Değer</th></tr>
+<tr><td><b>Üst yüzey sıcaklığı T₁</b></td><td>kök</td><td class="n"><b>${f(T1,2)} K = ${f(C(T1),2)} °C</b></td></tr>
+<tr><td><b>Alt yüzey sıcaklığı T₂</b></td><td>(K·T₁ + H₂·T∞)/(K + H₂)</td><td class="n"><b>${f(T2,2)} K = ${f(C(T2),2)} °C</b></td></tr>
+<tr><td>Kalınlık boyunca fark T₁−T₂</td><td></td><td class="n">${fmtg(T1-T2,3)} K</td></tr>
+<tr><td>Emilen güneş</td><td>α·G·A</td><td class="n">${f(r.Qabs,2)} W</td></tr>
+<tr><td>Üst konveksiyon</td><td>h_üst·A·(T₁−T∞) = ${f(p.ht,1)}×${fmtg(g.A)}×${f(T1-p.Ta,2)}</td><td class="n">${f(r.Qct,2)} W</td></tr>
+<tr><td>Üst radyasyon</td><td>ε·σ·A·(T₁⁴−T_gök⁴) = ${p.eps}×σ×${fmtg(g.A)}×(${f(T1,2)}⁴−${f(p.Tsky,2)}⁴)</td><td class="n">${f(r.Qrt,2)} W</td></tr>
+<tr><td>Yan konveksiyon (üst yarı)</td><td>h_yan·(A_yan/2)·(T₁−T∞)</td><td class="n">${f(r.Qs1,3)} W</td></tr>
+<tr><td>İletim (üst → alt)</td><td>K·(T₁−T₂)</td><td class="n">${f(r.Qk,2)} W</td></tr>
+<tr><td>Alt konveksiyon</td><td>h_alt·A·(T₂−T∞) = ${f(p.hb,1)}×${fmtg(g.A)}×${f(T2-p.Ta,2)}</td><td class="n">${f(r.Qcb,2)} W</td></tr>
+<tr><td>Yan konveksiyon (alt yarı)</td><td>h_yan·(A_yan/2)·(T₂−T∞)</td><td class="n">${f(r.Qs2,3)} W</td></tr>
+<tr><td>Üst düğüm dengesizliği</td><td>giren − çıkan</td><td class="n">${fmtg(r.res1,2)} W</td></tr>
+<tr><td>Alt düğüm dengesizliği</td><td>giren − çıkan</td><td class="n">${fmtg(r.res2,2)} W</td></tr>
+<tr><td>Toplam denge</td><td>Q_emilen − ΣQ_kayıp</td><td class="n">${fmtg(r.Qabs-r.loss,2)} W</td></tr>
+</table>
+<p class="hint">Dengesizlik değerlerinin sıfıra çok yakın olması, sayısal çözümün enerjiyi koruduğunu gösterir.</p>
+</div>
+
+<div class="card">
+<h2>7. Kontroller ve el hesabı</h2>
+<h3>7.1 Radyasyonun eşdeğer konveksiyon katsayısı</h3>
+<p>Radyasyon kaybı, konveksiyonla karşılaştırılabilsin diye h<sub>r</sub>·(T₁−T_gök) biçiminde yazılabilir:</p>
+<div class="eq">h_r = ε·σ·(T₁² + T_gök²)·(T₁ + T_gök) = ${fmtg(r.hr,3)} W/m²K</div>
+<p>Yani üst yüzeyde radyasyon, kabaca ${fmtg(r.hr,3)} W/m²K'lik ek bir konveksiyon gibi davranıyor (üst konveksiyon: ${f(p.ht,1)} W/m²K).</p>
+
+<h3>7.2 Biot sayısı — plaka içinde sıcaklık farkı önemli mi?</h3>
+<div class="eq">Bi = h_maks · t / k = ${fmtg(Math.max(p.ht,p.hb,p.hs,p.ht+r.hr),3)} × ${fmtg(p.t)} / ${fmtg(p.k)} = ${fmtg(r.Bi,3)}</div>
+<p>Bi &lt; 0,1 ise plaka kalınlığı boyunca sıcaklık neredeyse aynıdır (tek sıcaklıkla temsil edilebilir). ${r.Bi<0.1?`<b>Bu hesapta Bi = ${fmtg(r.Bi,3)} &lt; 0,1: kalınlık boyunca fark ihmal edilebilir.</b>`:`<b>Bu hesapta Bi = ${fmtg(r.Bi,3)} ≥ 0,1: üst ve alt yüzey arasında belirgin fark var; iki düğümlü model yaklaşık sonuç verir.</b>`}</p>
+
+<h3>7.3 El hesabı (radyasyonsuz kaba kontrol)</h3>
+<p>Radyasyon yok sayılırsa ve plaka tek sıcaklıkta kabul edilirse (k çok büyük) denklem doğrusal olur ve elle çözülür:</p>
+<div class="eq">T ≈ T∞ + α·G·A / (h_üst·A + h_alt·A + h_yan·A_yan)
+  = ${f(p.TaC,2)} + ${f(r.Qabs,1)} / ${fmtg(Hall)}
+  = ${f(C(Tnorad),2)} °C</div>
+<p>Radyasyon üst yüzeye ek bir kayıp yolu açtığı için ${p.Tsky<=p.Ta?"modelin sonucu bu değerden düşük olmalıdır":"(T_gök &gt; T∞ olduğundan) gök plakayı ısıtabilir"}: model sonucu ${f(C(T1),2)} °C.</p>
+</div>
+
+<div class="card">
+<h2>8. Geçici rejim (ısınma süresi)</h2>
+<p>Her düğüme plaka kütlesinin yarısı verilir. Düğüm ısı kapasitesi:</p>
+<div class="eq">C_düğüm = ρ·c_p·V/2 = ${fmtg(p.rho)} × ${fmtg(p.cp)} × ${fmtg(g.V)} / 2 = ${fmtg(tr.Cn)} J/K</div>
+<p>Düğüm denklemleri:</p>
+<div class="eq">C_düğüm·dT₁/dt = α·G·A − H₁·(T₁−T∞) − ε·σ·A·(T₁⁴−T_gök⁴) − K·(T₁−T₂)
+C_düğüm·dT₂/dt = K·(T₁−T₂) − H₂·(T₂−T∞)</div>
+<p><b>Sayısal yöntem:</b> Geri (kapalı) Euler. İletim terimi çok hızlı (sert) olduğundan açık yöntem kararsız olurdu; kapalı yöntem her adım büyüklüğünde kararlıdır.
+Radyasyon terimi her adımda bir önceki sıcaklık etrafında doğrusallaştırılır: T⁴ ≈ T<sub>eski</sub>⁴ + 4·T<sub>eski</sub>³·(T − T<sub>eski</sub>). Her adımda 2×2 doğrusal sistem çözülür.
+Toplam süre ${f(tr.tEnd/60,1)} dk, ${tr.N} adım, Δt = ${fmtg(tr.dt,3)} s.</p>
+<p><b>Zaman sabiti (kaba tahmin, tek düğüm):</b></p>
+<div class="eq">τ ≈ m·c_p / H_eş = ${fmtg(2*tr.Cn)} / ${fmtg(tr.Heff)} = ${fmtg(tr.tau,3)} s = ${f(tr.tau/60,1)} dk
+H_eş = h_üst·A + h_alt·A + h_yan·A_yan + 4·ε·σ·A·T_ort³ ;  T_ort = (T₁ + T∞)/2</div>
+<table>
+<tr><th>Sonuç</th><th class="n">Değer</th></tr>
+<tr><td>Son sıcaklık artışının %63,2'sine ulaşma süresi (sayısal)</td><td class="n">${tr.t63===null?"–":f(tr.t63/60,1)+" dk"}</td></tr>
+<tr><td>Son sıcaklık artışının %95'ine ulaşma süresi (sayısal)</td><td class="n">${tr.t95===null?"–":f(tr.t95/60,1)+" dk"}</td></tr>
+</table>
+<p class="hint">Doğrusal tek düğümlü bir sistemde %63,2 süresi tam τ'ya, %95 süresi ≈ 3τ'ya eşittir. Radyasyon doğrusal olmadığından sayısal değerler biraz farklı çıkar.</p>
+</div>
+
+<div class="card">
+<h2>9. Model sınırları (kapsam dışı)</h2>
+<ul>
+<li>Güneşin gün içinde değişmesi (sabah–öğle–akşam) — sabit G kabulü.</li>
+<li>h'nin rüzgar hızına, plaka sıcaklığına ve yönüne göre kendiliğinden hesaplanması — h kullanıcı girdisi.</li>
+<li>Alt yüzeyin zeminle / çevredeki cisimlerle ışınım alışverişi.</li>
+<li>Plakayı taşıyan mesnetlerden veya ekli parçalardan iletim.</li>
+<li>Plaka düzleminde sıcaklık farkları (kenarlar, kısmi gölge).</li>
+<li>Sıcaklıkla değişen malzeme ve yüzey özellikleri; boyanın yaşlanması/kirlenmesi (α zamanla artar).</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>10. Semboller</h2>
+<table>
+<tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr>
+<tr><td>G</td><td>Yüzeye düşen güneş ışınımı</td><td>W/m²</td></tr>
+<tr><td>α</td><td>Güneş absorptivitesi</td><td>–</td></tr>
+<tr><td>ε</td><td>Kızılötesi emisivite</td><td>–</td></tr>
+<tr><td>σ</td><td>Stefan–Boltzmann sabiti</td><td>W/m²K⁴</td></tr>
+<tr><td>h_üst, h_alt, h_yan</td><td>Konveksiyon katsayıları</td><td>W/m²K</td></tr>
+<tr><td>h_r</td><td>Eşdeğer radyasyon katsayısı</td><td>W/m²K</td></tr>
+<tr><td>T∞</td><td>Ortam (hava) sıcaklığı</td><td>K / °C</td></tr>
+<tr><td>T_gök</td><td>Gökyüzü (radyasyon ortamı) sıcaklığı</td><td>K / °C</td></tr>
+<tr><td>T₁, T₂</td><td>Üst ve alt yüzey sıcaklığı</td><td>K / °C</td></tr>
+<tr><td>a, b, t</td><td>En, boy, kalınlık</td><td>m</td></tr>
+<tr><td>A, A_yan</td><td>Üst (=alt) yüzey alanı, yan yüzeylerin toplam alanı</td><td>m²</td></tr>
+<tr><td>k, ρ, c_p</td><td>Isıl iletkenlik, yoğunluk, özgül ısı</td><td>W/mK, kg/m³, J/kgK</td></tr>
+<tr><td>K, H₁, H₂</td><td>İletim ve konveksiyon iletkenlikleri</td><td>W/K</td></tr>
+<tr><td>Bi</td><td>Biot sayısı</td><td>–</td></tr>
+<tr><td>τ</td><td>Zaman sabiti</td><td>s</td></tr>
+</table>
+</div>`;
+}
+
+// ---------- REHBER (statik) ----------
+function renderGuide(){
+  $("guideBody").innerHTML = `
+<div class="card">
+<h2>Girdi değerleri için rehber</h2>
+<h3>Güneş yükü G</h3>
+<table>
+<tr><th>Durum</th><th class="n">G [W/m²]</th></tr>
+<tr><td>Bulutsuz yaz öğlesi, yatay yüzey (Türkiye)</td><td class="n">≈ 900–1000</td></tr>
+<tr><td>Tasarım/test değeri (MIL-STD-810 Yöntem 505, kuru-sıcak gün tepe değeri)</td><td class="n">1120</td></tr>
+<tr><td>Atmosfer dışı (güneş sabiti)</td><td class="n">1361</td></tr>
+<tr><td>Kış öğlesi, yatay yüzey</td><td class="n">≈ 400–600</td></tr>
+<tr><td>Kapalı hava</td><td class="n">≈ 100–300</td></tr>
+</table>
+<p>Yüzey yatay değilse veya güneş tam tepede değilse: G = G<sub>dik</sub> · cos θ (θ: güneş ışını ile yüzey normali arasındaki açı).</p>
+
+<h3>Konveksiyon katsayısı h</h3>
+<table>
+<tr><th>Durum</th><th class="n">h [W/m²K]</th></tr>
+<tr><td>Durgun hava, sıcak yüzey aşağı bakıyor (plakanın altı)</td><td class="n">≈ 1–4</td></tr>
+<tr><td>Durgun hava, sıcak yüzey yukarı bakıyor (plakanın üstü)</td><td class="n">≈ 5–10</td></tr>
+<tr><td>Hafif rüzgar (1–3 m/s)</td><td class="n">≈ 10–20</td></tr>
+<tr><td>Orta rüzgar (4–6 m/s)</td><td class="n">≈ 20–30</td></tr>
+<tr><td>Kuvvetli rüzgar (8+ m/s)</td><td class="n">≈ 30–50</td></tr>
+</table>
+<p>Dış ortamda rüzgar hızından kaba tahmin: h ≈ 5,7 + 3,8·V (V: rüzgar hızı, m/s; McAdams bağıntısı). En kötü (en sıcak) durum için düşük h seçin.</p>
+
+<h3>Renk ve yüzey (α, ε)</h3>
+<table><tr><th>Yüzey</th><th class="n">α</th><th class="n">ε</th></tr>
+${COLORS.filter(c=>c[1]!==null).map(c=>`<tr><td>${c[0]}</td><td class="n">${fmt(c[1],2)}</td><td class="n">${fmt(c[2],2)}</td></tr>`).join("")}
+</table>
+<p class="hint">Tipik ders kitabı / üretici değerleridir; aynı renk farklı boyalarda ±0,1 değişebilir. Kesin değer için boya üreticisinin "solar absorptance" ve "thermal emittance" verisi kullanılmalı. Kirlenme ve yaşlanma α'yı artırır.</p>
+
+<h3>Gökyüzü sıcaklığı</h3>
+<p>Gerçekte üst yüzey, ortam havasına değil gökyüzüne bakar; açık bir günde gökyüzünün eşdeğer sıcaklığı havadan 5–20 °C daha düşüktür. Bu yüzden "gök = ortam" seçeneği plakayı biraz daha sıcak gösterir (güvenli taraf). Açık gök için Swinbank bağıntısı: T_gök = 0,0552 · T∞<sup>1,5</sup> (Kelvin). Bulutlu havada T_gök ≈ T∞.</p>
+</div>
+
+<div class="card">
+<h2>Başlangıç listesinde olmayan, hesaba eklenen parametreler</h2>
+<ol>
+<li><b>Gökyüzü sıcaklığı T_gök</b> — üst yüzeyin radyasyonla ısı attığı ortamın sıcaklığı. Varsayılan: ortam sıcaklığı (istenen model). Açık gökte gerçek değer daha düşüktür → plaka daha serin olur.</li>
+<li><b>Yüzeylere ayrı h</b> — plakanın üstü ve altı aynı şekilde soğumaz (sıcak hava yukarı çıkar; alttaki sıcak yüzeyde hava sıkışır). Varsayılan: hepsine aynı h.</li>
+<li><b>Malzeme (k, ρ, c<sub>p</sub>)</b> — k üst ile alt yüzey arasındaki farkı belirler (metalde ≈ 0, plastikte birkaç derece). ρ ve c<sub>p</sub> sürekli rejim sıcaklığını değiştirmez, yalnızca ısınma süresini belirler.</li>
+<li><b>Geliş açısı</b> — G'ye dahil edilmeli (G = G<sub>dik</sub>·cos θ).</li>
+<li><b>Geometri</b> — varsayılan 1 m × 1 m × 5 mm, değiştirilebilir.</li>
+</ol>
+</div>`;
+}
+
+applyDefaults(); renderGuide(); update();
+let rz; window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawCharts,100);});
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawCharts);
+</script>
+</body>
+</html>
