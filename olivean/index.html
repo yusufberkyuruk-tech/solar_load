@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Olivean Pazar Giriş Raporu</title>
+<meta name="claude:search" content="Olivean markalı natürel sızma zeytinyağı için Almanya ve Batı Avrupa HoReCa pazarına giriş ve premium büyüme raporu. Fason dolum, etiketleme, ambalaj, lojistik ve gümrük maliyetleri senaryolu tablolarla ve etkileşimli bir landed cost hesaplayıcısıyla verilir. Koyu zeytin yeşili ve altın renkli, iş planı ve pazar giriş stratejisi belgesi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  iş raporu: önce karar, sonra rakamlar, sakin ve net
+   IDEA   bir zeytinyağı ihracat dosyası: koyu yeşil teneke etiketi, altın çizgiler, birim maliyet fişi
+   PICTURE 5 L tenekenin landed cost şeridi: yağdan gümrüğe her kalem, hesaplayıcıyla canlı
+   COLOUR zeytin yeşili #1e2b1c zemin, altın #c9a24a vurgu, mercan #d9573b risk; altta beyaz / gece #10150e
+   TYPE   Marcellus başlık + Source Sans 3 metin
+   LAYOUT üstte yeşil bant: bulgu, 4 rakam, maliyet şeridi; altta bölüm bölüm belge; telefonda tek sütun */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10150e);--ink:light-dark(#1b2217,#e9ecdf);--mut:light-dark(#5d6656,#a7b09b);--rule:light-dark(#dfe3d6,#2b3426);--pan:light-dark(#f4f6ee,#171e14);--olv:#1e2b1c;--gold:#c9a24a;--gold2:light-dark(#8a6a1f,#d8b765);--leaf:light-dark(#5e7431,#9db35f);--red:light-dark(#c0432a,#ef7a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3vw,36px);margin-top:.2em}
+h3{font-size:21px;margin-top:1.4em}
+p{margin:.5em 0 .9em;max-width:72ch}
+a{color:var(--gold2)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--olv);color:#eef1e4}
+.hero a{color:var(--gold)}
+.brand{font-family:Marcellus,serif;color:var(--gold);font-size:20px;letter-spacing:.06em;margin-bottom:18px}
+.lede{font-size:18.5px;color:#d5dcc4;max-width:64ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:0 12px;margin:26px 0;border-top:1px solid #4a5a3c;border-bottom:1px solid #4a5a3c}
+.kpi{padding:14px 16px 14px 0}
+.kpi b{display:block;font:400 clamp(28px,3.4vw,40px)/1.05 Marcellus,serif;color:#fff;white-space:nowrap}
+.kpi span{font-size:14.5px;color:#c2cbae}
+.strip{margin-top:8px}
+.bar{display:flex;height:64px;border-radius:4px;overflow:hidden;background:#2b3a27}
+.bar i{display:block;height:100%;transition:width .5s}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:6px 18px;margin-top:12px;font-size:15px}
+.legend div{display:flex;gap:8px;align-items:baseline}
+.legend s{flex:none;width:12px;height:12px;border-radius:2px;text-decoration:none;transform:translateY(1px)}
+.legend em{font-style:normal;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-size:14px;color:#aeb89a;margin-top:10px}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.toc .in{display:flex;gap:4px 18px;overflow-x:auto;padding:10px max(5vw,16px);white-space:nowrap;font-size:15px}
+nav.toc a{color:var(--ink);text-decoration:none;flex:none;padding:6px 0}
+nav.toc a:hover{color:var(--gold2)}
+@media(max-width:900px){nav.toc{position:static}}
+section{border-bottom:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--pan);border-left:3px solid var(--gold);padding:14px 18px;border-radius:0 6px 6px 0;margin:14px 0}
+.warn{border-left-color:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:10px 0 18px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px;border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-top:1.5px solid var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.flow div{background:var(--pan);border-radius:6px;padding:14px;position:relative}
+.flow b{display:block;font-family:Marcellus,serif;font-size:18px;margin-bottom:4px}
+.flow small{color:var(--mut);font-size:14px;line-height:1.4;display:block}
+.flow .own{background:var(--olv);color:#eef1e4}.flow .own small{color:#c2cbae}.flow .own b{color:var(--gold)}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}}
+.imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.imgs figure{margin:0}
+.imgs img{width:100%;height:auto;border-radius:6px;display:block}
+.imgs figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+@media(max-width:600px){.imgs{grid-template-columns:minmax(0,1fr)}}
+.calc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(18px,3vw,36px);background:var(--pan);border-radius:8px;padding:clamp(16px,2.5vw,28px);margin:18px 0}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:4px;margin-bottom:12px}
+.f label{font-size:14.5px;font-weight:600}
+.f select,.f input{font:16px "Source Sans 3",sans-serif;padding:9px 10px;min-height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.f input[type=checkbox]{width:22px;min-height:22px;accent-color:#5e7431}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.res b{font:400 clamp(36px,5vw,56px)/1 Marcellus,serif;color:var(--gold2);white-space:nowrap}
+.res .sub{color:var(--mut);font-size:15px}
+.rows{margin:14px 0}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:14.5px;padding:3px 0}
+.row .t{height:14px;background:var(--rule);border-radius:3px;overflow:hidden}
+.row .t i{display:block;height:100%}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--pan)}
+.cmp .row{grid-template-columns:13em minmax(0,1fr) 5.6em}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.road div{border-top:4px solid var(--leaf);padding-top:10px}
+.road div.p{border-top-color:var(--gold)}
+.road b{font-family:Marcellus,serif;font-size:19px;display:block}
+.road time{color:var(--mut);font-size:14px;display:block;margin-bottom:6px}
+.road ul{margin:0;padding-left:18px;font-size:15px}
+@media(max-width:900px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.road{grid-template-columns:minmax(0,1fr)}}
+.three{counter-reset:k;display:grid;gap:18px;margin:16px 0}
+.three article{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;background:var(--pan);border-radius:8px;padding:18px}
+.three article::before{counter-increment:k;content:counter(k);font:400 44px/1 Marcellus,serif;color:var(--red)}
+.three h3{margin-top:0}
+.mail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mail pre{white-space:pre-wrap;background:var(--pan);border-radius:6px;padding:14px;font:14.5px/1.5 "Source Sans 3",sans-serif;margin:6px 0}
+@media(max-width:900px){.mail{grid-template-columns:minmax(0,1fr)}}
+.src{font-size:14.5px;columns:2 22em;column-gap:32px}
+.src li{margin-bottom:6px;break-inside:avoid}
+ul.tight li{margin-bottom:4px}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600}.row{grid-template-columns:7.5em minmax(0,1fr) 4.8em}.cmp .row{grid-template-columns:8.5em minmax(0,1fr) 4.8em}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media print{nav.toc{display:none}.hero{background:#fff;color:#000}.hero *{color:#000!important}.calc button{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div class="brand">OLIVEAN · Ege'nin Saf Lezzeti</div>
+  <h1>Olivean Almanya'ya girebilir, ama fiyatla değil: 5 L tenekenin altıda biri gümrük vergisi</h1>
+  <p class="lede">Öneri: Oğuz Holding'in Almanya ağı (Juss Germany, Suntat Europe) üzerinden önce Türk ve Akdeniz mutfaklı restoranlara doğrudan satış. Sonra Benelux, en son premium seriyle İngiltere ve ABD. Başlamadan önce tek şart: Oğuz'un zeytinyağı dolumu yapabildiğinin yazılı teyidi.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="strip">
+   <div class="bar" id="heroBar" role="img" aria-label="5 L teneke landed cost dağılımı"></div>
+   <div class="legend" id="heroLeg"></div>
+   <div class="cap" id="heroCap"></div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Bölümler"><div class="in">
+ <a href="#model">İş modeli</a><a href="#pazar">Pazar</a><a href="#satis">Satış planı</a><a href="#urun">Ürün ve ambalaj</a><a href="#maliyet">Maliyetler</a><a href="#hesap">Hesaplayıcı</a><a href="#yol">Yol haritası</a><a href="#gelistir">Geliştirme</a><a href="#kacan">Gözden kaçan 3 şey</a><a href="#kaynak">Kaynaklar</a>
+</div></nav>
+
+<section class="band" id="model"><div class="in">
+ <h2>İş modeli: Oğuz doldurur, Olivean markalar, taşır ve satar</h2>
+ <div class="flow">
+  <div><b>Ham yağ</b><small>Ege'den (Edremit, Ayvalık, Akhisar) natürel sızma dökme alım. Oğuz yağ üretmiyor; tedarikçi ve spesifikasyon Olivean'ın işi.</small></div>
+  <div><b>Fason dolum</b><small>Oğuz Gıda tesisi (Sakarya / Adana). Dolum ücreti birim başına. Damga: "Abgefüllt von / Filled by Oğuz Gıda A.Ş." ve işletme kayıt no.</small></div>
+  <div class="own"><b>Olivean</b><small>Marka, etiket, ambalaj alımı, kalite kontrol, ihracat, Almanya'da depo (3PL), satış ve tahsilat.</small></div>
+  <div><b>Kanal</b><small>Faz 1: restorana doğrudan satış. Faz 2: Türk toptancıları ve HoReCa toptancıları (distribütör).</small></div>
+  <div><b>Müşteri</b><small>Türk ve Akdeniz restoranları, kahvaltı salonları, kafeler, catering, gurme KOBİ'ler.</small></div>
+ </div>
+ <div class="two">
+  <div>
+   <h3>Oğuz damgası neden güç katar</h3>
+   <p>Oğuz Holding 1997'den beri içecek üreticisi; Juss, Black Bruin ve Sarıyer markalarıyla 103 ila 106 ülkeye ihracat yapıyor ve "Türkiye'nin en büyük fasoncusu" olarak anılıyor. Almanya'da 2019'da Juss Germany GmbH'yi kurdu, 2025'te SUNTAT Europe GmbH ile Avrupa dağıtım ortaklığına girdi. Bir Alman toptancısı için bu üç şey demek: denetlenmiş büyük bir tesis, sürekli tedarik ve zaten tanıdığı bir ihracatçı. Damga en çok B2B satış masasında işe yarar; son tüketici "Oğuz" adını zeytinyağıyla ilişkilendirmez.</p>
+   <h3>Kontak paylaşımı nasıl kurulmalı</h3>
+   <ul class="tight">
+    <li><b>Referans anlaşması:</b> Oğuz, Almanya ve Benelux'taki distribütörlerine Olivean'ı tanıtır; Olivean ilk 24 ay bu kontaklardan gelen cironun belirli bir yüzdesini (öneri %2-3) öder ya da dolum fiyatında karşılık verir.</li>
+    <li><b>Non-circumvention:</b> iki yönlü. Olivean, Oğuz'un içecek müşterilerine içecek satmaz. Oğuz da tanıştırdığı alıcılara aynı süre içinde kendi ya da başka bir zeytinyağı markasını sunmaz.</li>
+    <li><b>Ad ve damga kullanım izni:</b> Oğuz adının etikette, satış föyünde ve sunumlarda nasıl geçeceği yazılı olarak belirlenir.</li>
+   </ul>
+  </div>
+  <div>
+   <div class="note warn"><b>Önce doğrulanmalı.</b> Kamuya açık kaynaklarda Oğuz'un dolum hatları cam, PET, Tetrapak ve içecek kutusu. Zeytinyağı ya da bitkisel yağ dolumuna dair bir bilgi yok. Tesisler Ege'de değil. Ayrıntı ve kontrol listesi "Gözden kaçan 3 şey" bölümünde.</div>
+   <div class="note">Kamuya açık kurumsal kanallar: oguzholding.com.tr, info@oguzholding.com.tr, +90 264 654 57 55, ihracat birimi export@oguzgida.com.tr. Kişiye özel iletişim bilgisi bu raporda yok; tanıştırma Oğuz yönetimi üzerinden istenmeli.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="pazar"><div class="in">
+ <h2>Pazar: Oğuz'un Batı ağı içinde ilk adım Almanya</h2>
+ <p>Değerlendirme yalnızca Batı pazarlarını kapsıyor. Puanlar 1 (zayıf) ile 5 (güçlü) arasında; "giriş kolaylığı" etiket, gümrük ve kayıt yükünü birlikte ölçüyor.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Pazar</th><th class="n">Oğuz varlığı</th><th class="n">Türk HoReCa yoğunluğu</th><th class="n">Giriş kolaylığı</th><th class="n">Fiyat gücü</th><th class="n">Toplam</th><th>Not</th></tr></thead>
+  <tbody id="mtx"></tbody>
+ </table></div>
+ <div class="two">
+  <div>
+   <h3>Almanya'da kime, nereden satılır</h3>
+   <ul class="tight">
+    <li><b>Doğrudan restoran (Faz 1):</b> Türkiye kökenli yaklaşık 3 milyon kişilik nüfusun çevresindeki döner, kebap, pide, kahvaltı ve meze işletmeleri; Köln, Duisburg, Berlin, Frankfurt, Hamburg, Stuttgart ve Münih. Bu mutfaklar Türk menşeini zaten tercih ediyor.</li>
+    <li><b>Türk toptancıları ve etnik toptan pazarlar:</b> raf ve teslimat ağı var; Oğuz içeceklerini taşıyan toptancılar ilk hedef.</li>
+    <li><b>HoReCa toptancıları (Faz 2):</b> METRO, Transgourmet, Chefs Culinar; Benelux'ta Sligro, Hanos, Bidfood. Listing için IFS ya da BRCGS sertifikası, EAN ve sürekli stok şart.</li>
+    <li><b>Kafe ve gurme KOBİ:</b> 750 ml masa şişesi ve sonraki premium seri için.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Rakip seti ve fiyat bandı</h3>
+   <p>Ana akım Alman mutfağında rakip, İspanyol dökme yağdan yapılan özel etiketli 5 L kanisterler. İspanya'da natürel sızma dökme fiyatı Aralık 2026'da kilosu €3,0-3,3; Türk dökme yaklaşık €4,9 ve üstüne AB gümrüğü geliyor. Bu yüzden ilk müşteri, Türk menşeini isteyen mutfaklar. Orada rakip Tariş, Komili, Kristal gibi Türk markaları ve Suntat'ın kendi yağı.</p>
+   <div class="cmp rows" id="cmp"></div>
+   <p class="cap" style="color:var(--mut)">İspanyol eşdeğeri: kilosu €3,13 dökme, aynı ambalaj, gümrüksüz, AB içi nakliye tahmini. Tariş 1 L Kaufland.de perakende fiyatı €18,95 (KDV dahil). Rakip fiyatları ilk saha ziyaretinde doğrulanmalı.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="satis"><div class="in">
+ <h2>Satış planı: önce 40 restoran, sonra 2 toptancı</h2>
+ <div class="two">
+  <div>
+   <h3>Akış</h3>
+   <ol class="tight">
+    <li><b>Liste (Ay 1-2):</b> Oğuz'un Almanya ve Benelux distribütörleri, Juss Germany, Suntat Europe; ardından 3 şehirde 150 restoran (Google Maps, yemek platformları, Türk ticaret odaları ve dernek rehberleri).</li>
+    <li><b>Tanıştırma:</b> Oğuz yönetiminden distribütörlere kısa bir tanıtım e-postası (referans anlaşması imzalandıktan sonra).</li>
+    <li><b>İlk temas:</b> e-posta veya telefon, ardından 7 gün içinde yüz yüze ziyaret. Yanında numune kiti: 1 L PET, 750 ml şişe, analiz raporu, fiyat listesi.</li>
+    <li><b>Deneme siparişi:</b> restoran için 4 × 5 L koli, toptancı için 1 palet. İlk siparişte 30 gün vade yerine ön ödeme ya da kredi sigortası.</li>
+    <li><b>Tekrar:</b> 3. haftada arama, 6. haftada ikinci ziyaret. Her temas CRM'e girilir.</li>
+   </ol>
+   <h3>Faz 1 hedefleri</h3>
+   <table><tbody>
+    <tr><td>Ziyaret edilen restoran</td><td class="n">150</td></tr>
+    <tr><td>Deneme siparişi veren</td><td class="n">60 (%40)</td></tr>
+    <tr><td>Aktif müşteri (3 ayda 2+ sipariş)</td><td class="n">40</td></tr>
+    <tr><td>Toptancı / distribütör listing</td><td class="n">2</td></tr>
+    <tr><td>Yıllık hacim</td><td class="n">18.000 L</td></tr>
+   </tbody></table>
+  </div>
+  <div>
+   <h3>Fuarlar</h3>
+   <ul class="tight">
+    <li><b>Internorga</b> (Hamburg, mart): HoReCa'ya özel; Faz 1'de ziyaretçi olarak.</li>
+    <li><b>Anuga</b> (Köln, ekim, iki yılda bir) ve <b>SIAL</b> (Paris): Faz 2'de Türkiye milli katılımıyla stand.</li>
+    <li><b>Horecava</b> (Amsterdam, ocak): Benelux girişi.</li>
+    <li><b>Summer Fancy Food</b> (New York): Faz 4, premium seri.</li>
+   </ul>
+   <div class="note">Ticaret Bakanlığı ihracat destekleri (yurt dışı fuar katılımı, yurt dışı marka tescili, pazara giriş belgeleri, tasarım) giriş masraflarının bir kısmını karşılayabilir. Oranlar ve tavanlar her yıl güncellendiği için başvurudan önce güncel mevzuattan kontrol edilmeli.</div>
+  </div>
+ </div>
+ <h3>Hazır e-posta şablonları</h3>
+ <div class="mail">
+  <div><b>Deutsch</b><button data-copy="m-de">Kopyala</button><pre id="m-de">Betreff: Natives Olivenöl extra aus der Ägäis – Muster für Ihre Küche
+
+Guten Tag,
+
+wir sind Olivean, eine türkische Olivenölmarke. Unser natives Olivenöl extra stammt aus der nördlichen Ägäis und wird bei Oğuz Gıda A.Ş. abgefüllt, einem Hersteller, der in über 100 Länder exportiert.
+
+Für die Gastronomie bieten wir 5-L-Kanister, 1-L-Flaschen und 750-ml-Tischflaschen an, mit Analysezertifikat für jede Charge.
+
+Darf ich Ihnen diese Woche ein kostenloses Muster vorbeibringen?
+
+Mit freundlichen Grüßen
+Olivean</pre></div>
+  <div><b>English</b><button data-copy="m-en">Copy</button><pre id="m-en">Subject: Aegean extra virgin olive oil – samples for your kitchen
+
+Hello,
+
+We are Olivean, a Turkish olive oil brand. Our extra virgin olive oil comes from the northern Aegean and is filled by Oğuz Gıda A.Ş., a producer exporting to more than 100 countries.
+
+For restaurants we supply 5 L tins, 1 L bottles and 750 ml table bottles, with a lab certificate for every batch.
+
+Could I drop off a free sample this week?
+
+Kind regards,
+Olivean</pre></div>
+  <div><b>Nederlands</b><button data-copy="m-nl">Kopiëren</button><pre id="m-nl">Onderwerp: Extra vierge olijfolie uit de Egeïsche regio – proefmonster
+
+Goedendag,
+
+Wij zijn Olivean, een Turks olijfoliemerk. Onze extra vierge olijfolie komt uit het noorden van de Egeïsche regio en wordt afgevuld door Oğuz Gıda A.Ş., een producent die naar meer dan 100 landen exporteert.
+
+Voor de horeca leveren wij blikken van 5 L, flessen van 1 L en tafelflessen van 750 ml, met een analysecertificaat per partij.
+
+Mag ik deze week een gratis proefmonster langsbrengen?
+
+Met vriendelijke groet,
+Olivean</pre></div>
+ </div>
+</div></section>
+
+<section class="band" id="urun"><div class="in">
+ <h2>Ürün ve ambalaj: giriş serisi işe, premium seri sonraya</h2>
+ <div class="imgs">
+  <figure><img src="img/giris-serisi.jpg" alt="Olivean giriş serisi: 5 L teneke, 1 L PET şişe ve 750 ml cam şişe"><figcaption>Giriş serisi (referans görsel). Etiket Almanya için Almanca ve AB zorunlu ifadeleriyle yeniden düzenlenecek.</figcaption></figure>
+  <figure><img src="img/premium-serisi.jpg" alt="Olivean premium seri: 500 ml cam şişe, saten iç kaplamalı silindir hediye kutusu"><figcaption>Premium seri (referans görsel): 500 ml şişe, mühür ve saten iç kaplamalı tüp. Faz 3.</figcaption></figure>
+ </div>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>SKU</th><th>Kanal</th><th>Dolum yeri</th><th>Ambalaj notu</th></tr></thead>
+  <tbody>
+   <tr><td>5 L teneke</td><td>Restoran mutfağı (hacmin %60'ı)</td><td>Oğuz: teneke yağ dolumu yapabiliyor mu teyit edilmeli; değilse Ege'de fason</td><td>Pilotta sade teneke + etiket; baskılı tenekenin asgari siparişi genelde 5.000-10.000 adet, Faz 2'ye</td></tr>
+   <tr><td>1 L PET</td><td>Mutfak ve kafe (%25)</td><td>Oğuz PET hattı (yağ için ayrı temizlik validasyonu)</td><td>Işık geçirmeyen ya da koyu PET; plastikleştirici göçü için analiz</td></tr>
+   <tr><td>750 ml dorica cam</td><td>Masa şişesi, kafe, gurme KOBİ (%15)</td><td>Oğuz cam hattı (Bolu-Abant)</td><td>Masaya konduğu için tek kullanımlık açılış sistemli kapak önerilir</td></tr>
+   <tr><td>500 ml premium + tüp</td><td>Delicatessen, hediye, otel (Faz 3)</td><td>Ege'de küçük partili butik dolum</td><td>Ahşap/altın kapak, mum mühür, saten iç; elle bitiriliyor</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="maliyet"><div class="in">
+ <h2>Maliyetler: pilotta litresi €7,1, orta ölçekte €6,6'ya iner</h2>
+ <p>Tüm rakamlar avro, KDV hariç. Dökme natürel sızma Edremit Ticaret Borsası 6 Kasım 2026 ortalaması 273,9 TL/kg, kur 1 € = 55,44 TL (8 Aralık 2026). Yoğunluk 0,916 kg/L. AB gümrüğü 124,5 €/100 kg (CN 1509 20). Ambalaj, dolum, depo ve lojistik kalemleri piyasa tahmini; tekliflerle teyit edilmeli.</p>
+ <div class="two">
+  <div>
+   <h3>Senaryolar</h3>
+   <table><thead><tr><th>Varsayım</th><th class="n">Pilot</th><th class="n">Orta</th></tr></thead><tbody id="scTab"></tbody></table>
+  </div>
+  <div>
+   <h3>SKU başına landed cost (Almanya deposu)</h3>
+   <div class="scroll"><table><thead><tr><th>SKU</th><th class="n">Fabrika çıkış</th><th class="n">Pilot</th><th class="n">Pilot €/L</th><th class="n">Orta</th><th class="n">Orta €/L</th></tr></thead><tbody id="skuTab"></tbody></table></div>
+  </div>
+ </div>
+ <h3>Tek seferlik giriş masrafları (Faz 0-1)</h3>
+ <div class="two">
+  <div class="scroll"><table class="stack"><thead><tr><th>Kalem</th><th class="n">Aralık</th><th class="n">Bütçe</th></tr></thead><tbody id="oneTab"></tbody></table></div>
+  <div>
+   <h3 style="margin-top:0">İlk yıl kâr ve nakit (pilot)</h3>
+   <table><tbody id="plTab"></tbody></table>
+   <div class="note">Pilot yılı brüt kârı giriş masraflarını ancak karşılar; asıl kâr orta ölçekte gelir. Bu yüzden Faz 1'in amacı kâr değil, tekrar eden 40 müşteri ve 2 toptancı kazanmak.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="hesap"><div class="in">
+ <h2>Hesaplayıcı: kendi teklifinizi girin</h2>
+ <div class="calc">
+  <div>
+   <div class="f"><label for="c-sc">Senaryo</label><select id="c-sc"><option value="pilot">Pilot: 18.000 L/yıl, parsiyel tır</option><option value="orta">Orta: 72.000 L/yıl, komple tır</option></select></div>
+   <div class="f"><label for="c-sku">Ürün</label><select id="c-sku"></select></div>
+   <div class="f"><label for="c-tl">Dökme natürel sızma (TL/kg)</label><input id="c-tl" type="number" min="50" max="1000" step="1" value="274"></div>
+   <div class="f"><label for="c-fx">Kur (TL/€)</label><input id="c-fx" type="number" min="10" max="200" step="0.01" value="55.44"></div>
+   <div class="f"><label for="c-mo">Olivean marjı (%)</label><input id="c-mo" type="number" min="0" max="100" step="1" value="18"></div>
+   <label class="chk"><input id="c-dist" type="checkbox"> Toptancı / distribütör üzerinden</label>
+   <div class="f" style="margin-top:10px"><label for="c-md">Distribütör marjı (%)</label><input id="c-md" type="number" min="0" max="100" step="1" value="25"></div>
+   <button id="c-reset" type="button">Varsayılanlara dön</button>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="sub">Almanya deposunda birim landed cost</div>
+   <b id="r-land"></b>
+   <div class="sub" id="r-sub"></div>
+   <div class="rows" id="r-rows"></div>
+   <table><tbody id="r-tab"></tbody></table>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="yol"><div class="in">
+ <h2>Yol haritası: her faz bir öncekinin kapısını geçince başlar</h2>
+ <div class="road">
+  <div><b>Faz 0 · Hazırlık</b><time>Ocak - Mart 2027</time><ul><li>Oğuz'dan yağ dolumu, hat ve sertifika teyidi</li><li>Fason + referans sözleşmesi</li><li>Ham yağ tedarikçisi ve spesifikasyon</li><li>Marka başvurusu (TürkPatent, EUIPO)</li><li>Almanca etiket, lab analizi, numune</li></ul><time>Kapı: yazılı teyit ve temiz lab raporu</time></div>
+  <div><b>Faz 1 · Almanya pilotu</b><time>Nisan - Aralık 2027</time><ul><li>3 parsiyel sevkiyat, 18.000 L</li><li>Almanya'da 3PL depo</li><li>150 ziyaret, 40 aktif restoran</li><li>2 toptancı listing</li></ul><time>Kapı: %60 tekrar sipariş, %15 brüt marj</time></div>
+  <div><b>Faz 2 · Ölçek</b><time>2028</time><ul><li>72.000 L, komple tır</li><li>Hollanda, Belçika, Avusturya</li><li>Baskılı teneke, IFS kapsamı</li><li>Anuga veya SIAL standı</li><li>150 müşteri</li></ul><time>Kapı: 3 ülkede distribütör</time></div>
+  <div class="p"><b>Faz 3 · Premium</b><time>2029</time><ul><li>Erken hasat, tek bahçe, Ayvalık/Edremit Körfezi coğrafi işareti</li><li>Polifenol beyanı</li><li>Uluslararası yarışma ödülleri</li><li>Delicatessen, otel, kurumsal hediye</li></ul><time>Kapı: ödül ve 10 gurme nokta</time></div>
+  <div class="p"><b>Faz 4 · İngiltere ve ABD</b><time>2029 - 2030</time><ul><li>UK etiketi ve UK ithalatçı</li><li>ABD: FDA tesis kaydı, FSVP ithalatçı, Prior Notice</li><li>Premium seri ile giriş</li></ul><time>Kapı: premium hat kârlı</time></div>
+ </div>
+</div></section>
+
+<section class="band" id="gelistir"><div class="in">
+ <h2>İş nasıl geliştirilebilir</h2>
+ <div class="two">
+  <ul class="tight">
+   <li><b>Premium'u Ege'de doldurun.</b> Oğuz büyük hacimli içecek hatları için kurulu. Premium seride küçük partiler, erken hasat ve "tek bahçe" hikâyesi Ege'de sertifikalı butik bir tesiste daha inandırıcı ve daha ucuz.</li>
+   <li><b>Fiyat yerine menşe ve hizmet.</b> Restoranlara haftalık teslimat, kalıcı fiyat (3 aylık sabit liste), lot bazında analiz raporu ve menüde "Olivean ile" ibaresi.</li>
+   <li><b>Fiyat oynaklığına karşı alım politikası.</b> Kasım-ocak hasat döneminde yıllık ihtiyacın yarısını sabit fiyatla bağlayın, kalanını ilkbaharda alın. Satış listesini avroya bağlayın.</li>
+   <li><b>Izlenebilirlik QR kodu.</b> Her teneke ve şişede lot, hasat yılı, bölge ve analiz sonucu. Premium seride bahçe ve üretici fotoğrafı.</li>
+  </ul>
+  <ul class="tight">
+   <li><b>Sağlık beyanı.</b> Kilogramda en az 250 mg hidroksitirozol ve türevleri içeren yağlarda AB'de izinli polifenol beyanı (Tüzük 432/2012) kullanılabilir. Erken hasat Ayvalık ve Memecik ile mümkün; premium fiyatın dayanağı olur.</li>
+   <li><b>Organik sertifika</b> Faz 2'de ikinci bir SKU olarak; Almanya organik pazarı büyük ve fiyat farkını kabul ediyor.</li>
+   <li><b>B2B sipariş sayfası.</b> Restoranların tekrar siparişini telefondan kolayca verebileceği basit bir sipariş formu; satış ziyaretlerini yeni müşteriye ayırır.</li>
+   <li><b>Uzun vade:</b> hacim yılda 300.000 L'yi geçince kendi dolum hattı ya da Ege'de ortak tesis; marj fason ücreti kadar artar.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="kacan"><div class="in">
+ <h2>Giriş aşamasında gözden kaçan 3 şey</h2>
+ <div class="three">
+  <article><div>
+   <h3>Oğuz bir içecek fasoncusu; zeytinyağı doldurabildiği doğrulanmadı</h3>
+   <p>Kamuya açık bilgilere göre Oğuz'un hatları meyve suyu, gazlı içecek, enerji içeceği, süt ve soğuk kahve için: cam, PET, Tetrapak, içecek kutusu. Fabrikaları Adana, Sakarya, Bolu ve Konya'da; Ege'de değil. Zeytinyağı damgası ancak şunlar varsa değer katar:</p>
+   <ul class="tight">
+    <li>İşletme kayıt belgesinde bitkisel yağ ambalajlama faaliyeti</li>
+    <li>Yağ için ayrı hat ya da yazılı hat temizliği validasyonu (içecek aroması ve yağ kalıntısı birbirine geçmemeli)</li>
+    <li>5 L teneke dolum ve kapatma ekipmanı</li>
+    <li>IFS, BRCGS veya FSSC 22000 sertifikasının kapsamına zeytinyağının eklenmesi</li>
+    <li>Ham yağ tedariki: Oğuz yağ üretmiyor. Ege'den tedarikçi, sözleşmeli spesifikasyon (serbest asitlik ≤ %0,8, peroksit ≤ 20, K232/K270, panel testi) ve tankerle nakil gerekiyor</li>
+   </ul>
+   <p>Teyit gelmezse plan B: dolumu Ege'de sertifikalı bir zeytinyağı fasoncusunda yapmak, Oğuz'la yalnızca dağıtım ve referans iş birliği kurmak.</p>
+  </div></article>
+  <article><div>
+   <h3>Mevcut etiketler Almanya'da bu haliyle satılamaz</h3>
+   <ul class="tight">
+    <li><b>Dil:</b> etiket Almanca olmalı (Benelux için Felemenkçe ve Fransızca). Türkçe ve İngilizce yetmez.</li>
+    <li><b>AB 2022/2104 zorunlu ifadeleri:</b> kategori adı ve açıklaması ("Natives Olivenöl extra – Olivenöl der ersten Güteklasse, direkt aus Oliven ausschließlich mit mechanischen Verfahren gewonnen"), menşe ("Ursprung: Türkei"), saklama koşulu. Hepsi ana görüş alanında bir arada.</li>
+    <li><b>Sorumlu gıda işletmecisi:</b> AB'de adresi olan Olivean şirketi ya da ithalatçı etikette yazılı olmalı (1169/2011 m.8). Oğuz damgası bunun yerine geçmez; "Abgefüllt in der Türkei von Oğuz Gıda A.Ş." ek bilgi olarak yazılır ve Oğuz'un yazılı izni gerekir.</li>
+    <li><b>® işareti:</b> görsellerdeki "OLIVEAN®" ve "Ege'nin Saf Lezzeti®" tescil olmadan kullanılamaz; Almanya'da yanıltıcı ticari uygulama sayılır ve rakipler ihtarname çeker. Tescile kadar ™ ya da hiçbiri. Başvurudan önce EUIPO'da benzer marka taraması yapılmalı.</li>
+    <li><b>℮ işareti</b> ancak ortalama dolum miktarı kontrol sistemiyle kullanılabilir; Oğuz'un dolum kontrol kayıtları istenmeli.</li>
+    <li>Tüketiciye sunulan ambalaj en fazla 5 L ve ilk açılışta bütünlüğü bozulan kapakla olmalı. Masaya konan 750 ml şişe bu kapsama girer.</li>
+   </ul>
+  </div></article>
+  <article><div>
+   <h3>Gümrük ve fiyat: Türk yağı Almanya'da İspanyol yağın yaklaşık iki katına geliyor</h3>
+   <ul class="tight">
+    <li>Gümrük Birliği tarım ürünlerini kapsamaz. Natürel sızmaya AB gümrüğü kilogramda €1,245, litrede yaklaşık <b>€1,14</b>; 5 L tenekede €5,7. Türkiye'nin vergisiz kotası yalnızca 100 ton ve sektör bunun en az 60.000 tona çıkarılmasını istiyor.</li>
+    <li>Dökme fiyat farkı: Türk natürel sızma yaklaşık €4,9/kg, İspanyol €3,0-3,3/kg. Ana akım Alman restoranında fiyatla kazanmak mümkün değil; hedef Türk menşeini isteyen mutfaklar ve kalite hikâyesi.</li>
+    <li>Görünmeyen yükümlülükler: Almanya ambalaj kanunu (VerpackG) gereği satıştan önce <b>LUCID</b> kaydı ve ikili sistem lisansı; ithalat için EORI numarası ve ithalatçı ya da dolaylı gümrük temsilcisi; ithalatta %7 KDV (sonra iade alınır, ama nakit bağlar).</li>
+   </ul>
+  </div></article>
+ </div>
+ <div class="note"><b>Ek dikkat:</b> Oğuz'un Avrupa ortağı Suntat'ın kendi zeytinyağı var; distribütör münhasırlığı ve non-circumvention sözleşmeye yazılmalı. Türkiye'nin zeytinyağı ihracatı 2025/26 sezonunda %56 düştü; dönemsel ihracat kısıtları ve kur oynaklığı fiyat listesini bozabilir. Raf ömrü genelde 18 ay; hasat yılı ancak yağın tamamı o hasattan ise yazılabilir. PET şişede plastikleştirici, tüm ambalajlarda MOSH/MOAH analizi Alman alıcıların standart talebi.</div>
+</div></section>
+
+<section class="band" id="kaynak"><div class="in">
+ <h2>Kaynaklar ve varsayımlar</h2>
+ <ul class="src">
+  <li>Oğuz Holding kurumsal site, Hakkımızda ve Grup Şirketleri sayfaları: <a href="https://oguzholding.com.tr/hakkimizda/">oguzholding.com.tr</a> (erişim 8.12.2026)</li>
+  <li>"Yüzde 100 Yerli Global Oyuncu: Oğuz Gıda", ITNetwork, 31.5.2022: 103 ülke, Juss Germany GmbH, ABD ofisi planı</li>
+  <li>"İhracatı her yıl 3 katı büyüyor", Gastronomi Dergisi, 7.12.2022: 106 ülke, bayilik ve zincir satışı</li>
+  <li>"Oğuz Gıda ilk 500'ü hedefliyor", Platin, 25.6.2019: Türkiye'nin en büyük fasoncusu</li>
+  <li>SUNTAT Europe ve Oğuz Holding Avrupa iş birliği, Sarıyer İçecek blogu ve SUNTAT Europe LinkedIn, 2025</li>
+  <li>EU TARIC, CN 1509 20: 124,5 €/100 kg (<a href="https://inferred.io/tariffs/eu/15/1509">inferred.io</a> özetinden)</li>
+  <li>Türkiye AB zeytinyağı kotası 100 ton, ABD'de ek %12,5 vergi: <a href="https://zeytin.net/en/eu-olive-oil-quota-turkiye-100-tonnes-60000-demand">zeytin.net</a></li>
+  <li>Komisyon Yetki Devri Tüzüğü (AB) 2022/2104, zeytinyağı pazarlama standartları: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2104">EUR-Lex</a></li>
+  <li>Edremit Ticaret Borsası, zeytinyağı sızma, 6.11.2026 ortalama 273,92 TL/kg: <a href="https://borsa.tobb.org.tr/fiyat_borsa.php?borsakod=5ED20">TOBB borsa</a></li>
+  <li>İspanya natürel sızma dökme 3,02-3,26 €/kg, Aralık 2026: <a href="https://oleista.com/es/precios">oleista.com</a>, Poolred</li>
+  <li>EUR/TRY 55,44, 8.12.2026: investing.com, Wise</li>
+  <li>Türkiye-Almanya komple tır 4.400-5.400 €, 2026: nakliye firması fiyat sayfaları (Saygınlar, ARI, Brosan)</li>
+  <li>Ticaret Bakanlığı, Zeytin ve Zeytinyağı Sektör Raporu 2026; Agronews: 2025/26 ihracat %56 düşüş</li>
+  <li>Tariş 1 L, Kaufland.de: 18,95 €</li>
+  <li>Ambalaj, dolum, 3PL, laboratuvar, hukuk ve tescil kalemleri piyasa tahmini; tedarikçi teklifleriyle teyit edilmeli. Hiçbiri Oğuz'dan alınmış bir teklif değil.</li>
+ </ul>
+</div></section>
+
+<script>
+{
+const fmt=(v,d=2)=>(v<0?'−€':'€')+Math.abs(v).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const n0=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:0});
+const DENS=0.916,DUTY=1.245,EGE=0.05;
+const SC={pilot:{ad:'Pilot',L:18000,nav:0.58,gm:0.08,dep:0.20,epr:0.03,sev:'3 parsiyel tır'},orta:{ad:'Orta',L:72000,nav:0.26,gm:0.04,dep:0.12,epr:0.03,sev:'4 komple tır'}};
+const SKU=[
+ {id:'t5',ad:'5 L teneke',L:5,amb:2.30,kg:4.95,mix:.60,prem:1},
+ {id:'p1',ad:'1 L PET',L:1,amb:0.51,kg:0.98,mix:.25,prem:1},
+ {id:'g75',ad:'750 ml cam',L:.75,amb:0.92,kg:1.20,mix:.15,prem:1},
+ {id:'pr5',ad:'500 ml premium + tüp',L:.5,amb:7.20,kg:1.10,mix:0,prem:1.9}];
+const COL={yag:'#c9a24a',amb:'#8fa35a',nav:'#5b8fb0',gum:'#d9573b',dig:'#9a8f7d'};
+const ADI={yag:'Zeytinyağı',amb:'Ambalaj ve dolum',nav:'Navlun',gum:'AB gümrük vergisi',dig:'Müşavirlik, sigorta, depo, EPR'};
+function cost(s,sc,tl,fx){
+ const c=SC[sc];
+ const yag=(tl/fx)*DENS*s.L*s.prem+EGE*s.L;
+ const p={yag,amb:s.amb,nav:s.kg*c.nav,gum:DUTY*DENS*s.L,dig:(c.gm+c.dep+c.epr)*s.L};
+ p.exw=p.yag+p.amb;p.land=p.exw+p.nav+p.gum+p.dig;return p;
+}
+const st={sc:'pilot',sku:'t5',tl:274,fx:55.44,mo:18,dist:false,md:25};
+const $=id=>document.getElementById(id);
+function bars(el,p,tot){el.innerHTML=Object.keys(ADI).map(k=>`<i style="width:${(p[k]/tot*100).toFixed(2)}%;background:${COL[k]}" title="${ADI[k]}"></i>`).join('')}
+function hero(){
+ const s=SKU[0],p=cost(s,'pilot',274,55.44),o=cost(s,'orta',274,55.44),sp=(3.13*DENS*5+0.25)+2.30+0.9;
+ $('kpis').innerHTML=[[fmt(p.land),'5 L teneke, pilot, Almanya deposunda'],[fmt(p.gum/s.L),'litre başına AB gümrüğü'],[(p.land/sp).toFixed(1).replace('.',',')+' kat','İspanyol eşdeğerine göre maliyet'],['€69 bin','Faz 1 nakit ihtiyacı (giriş + ilk sevkiyat)']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ bars($('heroBar'),p,p.land);
+ $('heroLeg').innerHTML=Object.keys(ADI).map(k=>`<div><s style="background:${COL[k]}"></s>${ADI[k]}<em>${fmt(p[k])} · %${Math.round(p[k]/p.land*100)}</em></div>`).join('');
+ $('heroCap').textContent=`5 L teneke, pilot senaryo: toplam ${fmt(p.land)} (litresi ${fmt(p.land/5)}). Orta ölçekte ${fmt(o.land)}.`;
+ const cmp=[['İspanyol eşdeğeri, depoda',sp],['Olivean 5 L, depoda (pilot)',p.land],['Olivean, restorana (doğrudan, %18)',p.land*1.18],['Olivean, restorana (toptancı ile)',p.land*1.18*1.25]];
+ const mx=Math.max(...cmp.map(c=>c[1]));
+ $('cmp').innerHTML=cmp.map((c,i)=>`<div class="row"><span>${c[0]}</span><span class="t"><i style="width:${c[1]/mx*100}%;background:${i?'#c9a24a':'#8a9580'}"></i></span><em>${fmt(c[1])}</em></div>`).join('');
+}
+function tables(){
+ const rows=[['Yıllık hacim',n0(SC.pilot.L)+' L',n0(SC.orta.L)+' L'],['Sevkiyat',SC.pilot.sev,SC.orta.sev],['Navlun (€/kg brüt)',fmt(SC.pilot.nav),fmt(SC.orta.nav)],['Müşavirlik ve sigorta (€/L)',fmt(SC.pilot.gm),fmt(SC.orta.gm)],['Almanya 3PL depo (€/L)',fmt(SC.pilot.dep),fmt(SC.orta.dep)],['Ambalaj EPR, LUCID (€/L)',fmt(SC.pilot.epr),fmt(SC.orta.epr)],['AB gümrüğü (€/L)',fmt(DUTY*DENS),fmt(DUTY*DENS)]];
+ $('scTab').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+ $('skuTab').innerHTML=SKU.map(s=>{const a=cost(s,'pilot',274,55.44),b=cost(s,'orta',274,55.44);return `<tr><td>${s.ad}</td><td class="n">${fmt(a.exw)}</td><td class="n">${fmt(a.land)}</td><td class="n">${fmt(a.land/s.L)}</td><td class="n">${fmt(b.land)}</td><td class="n">${fmt(b.land/s.L)}</td></tr>`}).join('');
+ const one=[['Marka tescili (TürkPatent, EUIPO 2 sınıf, vekil)','1.800-2.500',2100],['Almanca etiket ve gıda hukuku kontrolü','1.500-3.000',2200],['Etiket baskı kurulumu, sade teneke','0-600',300],['Akredite lab analizi, 3 lot (kimyasal, panel, kontaminant)','2.700-4.500',3600],['Numune kiti 150 adet ve kargo','2.000-3.000',2500],['Satış föyü, fotoğraf, B2B sipariş sayfası','2.500-4.000',3000],['Almanya şirketi veya ithalatçı/temsilci ve mali müşavir','2.500-4.500',3500],['Ürün sorumluluk sigortası (yıllık)','1.000-2.000',1500],['Saha ziyaretleri, 3 tur','3.500-5.500',4500],['Fuar ziyareti (Internorga)','2.000-4.000',3000],['LUCID kaydı ve ikili sistem lisansı','200-500',300]];
+ const tot=one.reduce((a,r)=>a+r[2],0);
+ $('oneTab').innerHTML=one.map(r=>`<tr><td>${r[0]}</td><td class="n">€${r[1]}</td><td class="n">${fmt(r[2],0)}</td></tr>`).join('')+`<tr class="tot"><td>Toplam</td><td class="n"></td><td class="n">${fmt(tot,0)}</td></tr>`;
+ const yr=sc=>{let rev=0,land=0;for(const s of SKU.filter(x=>x.mix)){const u=SC[sc].L*s.mix/s.L,p=cost(s,sc,274,55.44);land+=u*p.land;rev+=u*p.land*1.18}return{rev,land,gp:rev-land}};
+ const a=yr('pilot'),b=yr('orta'),ilk=SC.pilot.L/3*(a.land/SC.pilot.L);
+ $('plTab').innerHTML=[['Satış (doğrudan, %18 marj)',fmt(a.rev,0)],['Landed cost',fmt(a.land,0)],['Brüt kâr',fmt(a.gp,0)],['Giriş masrafları',fmt(-tot,0)],['Pilot yılı sonucu',fmt(a.gp-tot,0)],['İlk sevkiyatın sermayesi (6.000 L)',fmt(ilk,0)],['Faz 1 nakit ihtiyacı',fmt(tot+ilk,0)],['Orta senaryo yıllık brüt kâr',fmt(b.gp,0)]].map((r,i)=>`<tr${i==4||i==6?' class="tot"':''}><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
+ const M=[['Almanya',5,5,3,3,'Juss Germany ve Suntat; en büyük Türk HoReCa ağı. Faz 1'],['Hollanda',4,4,3,3,'Aynı AB etiketi, Felemenkçe. Faz 2'],['Belçika',3,3,3,3,'Felemenkçe ve Fransızca. Faz 2'],['Avusturya',3,4,3,3,'Almanca etiket aynen kullanılır. Faz 2'],['İngiltere',2,3,2,4,'Ayrı UK etiketi ve ithalatçı; zeytinyağı TR-UK STA kapsamında değil. Faz 4'],['ABD',3,2,1,5,'Türkiye\'nin en büyük zeytinyağı pazarı, Oğuz ABD ofisi planı; FDA, FSVP, ek %12,5 vergi. Faz 4 premium']];
+ $('mtx').innerHTML=M.map(m=>`<tr><td><b>${m[0]}</b></td><td class="n">${m[1]}</td><td class="n">${m[2]}</td><td class="n">${m[3]}</td><td class="n">${m[4]}</td><td class="n"><b>${m[1]+m[2]+m[3]+m[4]}</b></td><td>${m[5]}</td></tr>`).join('');
+}
+function calc(){
+ const s=SKU.find(x=>x.id===st.sku),p=cost(s,st.sc,st.tl,st.fx);
+ const op=p.land*(1+st.mo/100),rp=st.dist?op*(1+st.md/100):op;
+ $('r-land').textContent=fmt(p.land);
+ $('r-sub').textContent=`${s.ad} · litresi ${fmt(p.land/s.L)} · ${SC[st.sc].ad} senaryo`;
+ const mx=Math.max(...Object.keys(ADI).map(k=>p[k]));
+ $('r-rows').innerHTML=Object.keys(ADI).map(k=>`<div class="row"><span>${ADI[k]}</span><span class="t"><i style="width:${p[k]/mx*100}%;background:${COL[k]}"></i></span><em>${fmt(p[k])}</em></div>`).join('');
+ const u=s.mix?SC[st.sc].L*s.mix/s.L:0;
+ $('r-tab').innerHTML=[['Olivean satış fiyatı',fmt(op)],[st.dist?'Restorana fiyat (distribütör ile)':'Restorana fiyat (doğrudan)',fmt(rp)],['Restoran için litre fiyatı',fmt(rp/s.L)],['Birim brüt kâr',fmt(op-p.land)],[s.mix?`Yıllık adet (hacmin %${s.mix*100}'i)`:'Yıllık adet',s.mix?n0(u):'Faz 3 ürünü'],['Bu üründen yıllık brüt kâr',s.mix?fmt(u*(op-p.land),0):'-']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
+ $('c-md').disabled=!st.dist;
+}
+$('c-sku').innerHTML=SKU.map(s=>`<option value="${s.id}">${s.ad}</option>`).join('');
+const bind=(id,key,num)=>$(id).addEventListener('input',e=>{const v=e.target.type==='checkbox'?e.target.checked:(num?parseFloat(e.target.value):e.target.value);if(num&&!(v>0)&&key!=='mo'&&key!=='md')return;st[key]=num&&isNaN(v)?0:v;calc()});
+bind('c-sc','sc');bind('c-sku','sku');bind('c-tl','tl',1);bind('c-fx','fx',1);bind('c-mo','mo',1);bind('c-dist','dist');bind('c-md','md',1);
+$('c-reset').addEventListener('click',()=>{Object.assign(st,{sc:'pilot',sku:'t5',tl:274,fx:55.44,mo:18,dist:false,md:25});$('c-sc').value='pilot';$('c-sku').value='t5';$('c-tl').value=274;$('c-fx').value=55.44;$('c-mo').value=18;$('c-dist').checked=false;$('c-md').value=25;calc()});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='Kopyalandı'}catch(e){b.textContent='Seçip kopyalayın'}setTimeout(()=>b.textContent=t,1600)}));
+hero();tables();calc();
+}
+</script>
+</body>
+</html>
