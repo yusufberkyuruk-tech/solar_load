@@ -1,0 +1,7 @@
+.vs/
+TelefonRehberi/obj/
+TelefonRehberi/bin/**/*.exe
+TelefonRehberi/bin/**/*.pdb
+TelefonRehberi/bin/**/*.config
+TelefonRehberi/bin/**/*.ldb
+TelefonRehberi/bin/**/*.laccdb
