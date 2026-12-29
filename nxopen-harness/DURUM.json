@@ -1,0 +1,7 @@
+{
+  "ozellikler": [
+    { "ad": "Dört delikli plaka", "dosya": "src/plaka.py", "testte_gecti": true, "bitti_tanimi": "Ölçülen hacim, hesaplanan hacimle binde 1 içinde aynı" }
+  ],
+  "siradaki": "Plakayı gerçek NX'te dene: nx-deneme becerisini izle.",
+  "acik_sorular": ["Kenar payı için hangi bağlantı standardı kullanılacak?"]
+}

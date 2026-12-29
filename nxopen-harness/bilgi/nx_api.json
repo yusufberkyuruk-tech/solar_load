@@ -1,0 +1,8 @@
+{
+  "_not": "durum: belgede = NXOpen Python belgesine dayanır, bu projede henüz NX'te denenmedi. nx_denendi = kanit/ içinde sonucu var.",
+  "belgede": ["Null", "Features", "Feature", "Session", "GetSession", "ListingWindow", "Open", "WriteLine", "Parts", "Work", "NewDisplay", "Part", "Units", "Millimeters",
+    "Point3d", "Vector3d", "CreateBlockFeatureBuilder", "SetOriginAndLengths", "CommitFeature", "GetBodies", "Destroy",
+    "CreateCylinderBuilder", "Origin", "Direction", "Diameter", "Height", "RightHandSide", "BooleanOption", "Type", "GeometricUtilities",
+    "BooleanOperation", "BooleanType", "Subtract", "SetTargetBodies", "UnitCollection", "GetBase", "MeasureManager", "NewMassProperties", "Volume"],
+  "nx_denendi": []
+}

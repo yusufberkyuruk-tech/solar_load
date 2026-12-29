@@ -1,0 +1,10 @@
+{
+  "_not": "Örnek değerler. Gerçek işte kendi şartnameni ve standardını yaz.",
+  "uzunluk":      { "deger": 120, "birim": "mm", "en_az": 20, "en_cok": 1000, "kaynak": "örnek" },
+  "genislik":     { "deger": 80,  "birim": "mm", "en_az": 20, "en_cok": 1000, "kaynak": "örnek" },
+  "kalinlik":     { "deger": 10,  "birim": "mm", "en_az": 2,  "en_cok": 100,  "kaynak": "örnek" },
+  "delik_cap":    { "deger": 9,   "birim": "mm", "en_az": 1,  "en_cok": 100,  "kaynak": "örnek" },
+  "kenar_payi":   { "deger": 18,  "birim": "mm", "en_az": 1,  "en_cok": 500,  "kaynak": "örnek" },
+  "kenar_orani":  { "deger": 2,   "birim": "çap katı", "en_az": 1, "en_cok": 5, "kaynak": "örnek; kendi bağlantı standardından al" },
+  "hacim_payi":   { "deger": 0.001, "birim": "oran", "en_az": 0.000001, "en_cok": 0.01, "kaynak": "örnek ölçüm payı" }
+}
